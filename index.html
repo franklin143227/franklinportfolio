@@ -123,12 +123,23 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 .links{display:flex;flex-wrap:wrap;gap:26px;font-size:28px}
 .links a{color:#fff;text-decoration:none}.links a:hover{color:var(--yellow)}
 
+
+/* display shelf and moving glare on the game cases */
+.main4,.more4{position:relative;overflow:hidden;padding:28px 28px 26px;background:linear-gradient(180deg,#0d1a40 0%,#081230 100%);border:2px solid var(--line);box-shadow:inset 0 0 0 6px #060d26,inset 0 24px 40px rgba(0,0,0,.45)}
+.ledge{display:block;height:14px;margin:-4px -30px 0;background:linear-gradient(180deg,#3d5fb0 0,#3d5fb0 2px,#1b2c66 2px,#12204f 100%);box-shadow:0 12px 16px rgba(0,0,0,.55);position:relative;z-index:0}
+.slot .case{z-index:1}
+.case:after{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.05) 55%,rgba(255,255,255,0) 70%),linear-gradient(120deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 30%);background-size:260% 100%,100% 100%;background-position:var(--gx,110%) 0,0 0;transition:background-position .25s ease-out}
+@keyframes sheen{0%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+.slot.sel .case:after{animation:sheen 2.4s ease-in-out infinite alternate}
+.slot.sel.glare .case:after{animation:none}
 @media (max-width:1100px){
   .main4,.more4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .films{grid-template-columns:1fr 1fr}
   .me{width:340px}.pick{width:300px}
 }
 @media (max-width:760px){
+  .main4,.more4{padding:18px 14px 18px}
+  .ledge{margin:-4px -14px 0}
   .wrap{padding:0 20px}
   .nav{gap:12px;font-size:19px}
   .brand{display:none}
@@ -156,7 +167,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .blink,.slot.sel .case{animation:none}
+  .blink,.slot.sel .case,.slot.sel .case:after{animation:none}
   .world,.bigname,.stage img,.case,.tape{transition:none}
 }
 </style>
@@ -176,7 +187,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     <div class="wrap">
       <a class="brand px" href="index.html">FRANK LIN</a>
       <nav class="nav vt" aria-label="Main">
-        <a href="#work">WORK</a>
+        <a href="3d.html">3D</a>
         <a href="lighting.html">LIGHTING</a>
         <a href="vfx.html">VFX</a>
         <a href="#film">FILM</a>
@@ -188,7 +199,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="stage" id="stage" style="--accent:#7fe3ff">
     <div class="ring"></div>
     <model-viewer class="on" data-i="0" data-model="defender.glb" alt="A Defender mech from Beyond TCG, a 3D model you can drag to look around" animation-name="Max Idle" camera-orbit="90deg 82deg 82%" min-camera-orbit="55deg 62deg auto" max-camera-orbit="125deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
-    <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
+    <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="zara_warm.hdr" tone-mapping="neutral" shadow-intensity="1" exposure="1.05"></model-viewer>
     <model-viewer data-i="2" data-model="creature.glb" alt="The Backrooms creature, a 3D model you can drag to look around" animation-name="Monster Idle" camera-orbit="0deg 84deg 104%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" exposure="1.25" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1"></model-viewer>
   </div>
   <button class="arrow prev" id="prev" aria-label="Previous character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -217,30 +228,30 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="wrap" style="padding-top:130px;padding-bottom:120px;display:flex;flex-direction:column;gap:40px">
     <h2 class="banner px" style="align-self:flex-start;margin:0">SELECT A PROJECT <small>1P</small></h2>
     <div class="main4" id="shelf">
-      <a class="slot sel" href="beyond-tcg.html" data-t="BEYOND TCG" data-d="CARD GAME · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE">
-        <div class="case"><div class="cover"><img src="img/box_tcg.jpg" alt="Beyond TCG game box" width="604" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/alien_vs_mech.mp4"></video></div></div>
+      <a class="slot sel" href="beyond-tcg.html" data-t="BEYOND TCG" data-d="CARD GAME · UNITY · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE">
+        <div class="case"><div class="cover"><img src="img/box_tcg.jpg" alt="Beyond TCG game box" width="604" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/alien_vs_mech.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <span class="label">BEYOND TCG</span>
         <p class="sum">A card game played with real cards on a touch table. I modeled, rigged and animated all 45 characters.</p>
       </a>
       <a class="slot" href="girls-trip.html" data-t="GIRLS TRIP" data-d="3D ALBUM COVER · SOLO · 2026 · CHARACTER, CAR, LOOK DEV, LIGHTING">
-        <div class="case"><div class="spine"><b>GT</b><span>GIRLS TRIP</span></div><div class="cover"><img src="img/cover_gt.jpg" alt="Girls Trip cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/girls_trip.mp4"></video></div></div>
+        <div class="case"><div class="spine"><b>GT</b><span>GIRLS TRIP</span></div><div class="cover"><img src="img/cover_gt.jpg" alt="Girls Trip cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/girls_trip.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <span class="label">GIRLS TRIP</span>
         <p class="sum">A miniature 3D recreation of an album cover, from the character and car to the final lighting.</p>
       </a>
       <a class="slot" href="backrooms.html" data-t="BACKROOMS" data-d="HORROR SHORT · SOLO · 2026 · CREATURE, RIG, ANIMATION, LIGHTING, COMP">
-        <div class="case"><div class="spine"><b>BK</b><span>BACKROOMS</span></div><div class="cover"><img src="img/cover_bk.jpg" alt="Backrooms cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/backrooms_card.mp4"></video></div></div>
+        <div class="case"><div class="spine"><b>BK</b><span>BACKROOMS</span></div><div class="cover"><img src="img/cover_bk.jpg" alt="Backrooms cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/backrooms_card.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <span class="label">BACKROOMS</span>
         <p class="sum">A solo horror short. A long-armed creature runs through endless yellow office rooms.</p>
       </a>
       <a class="slot" href="appot.html" data-t="APPOT" data-d="270° STEREO SHORT · SOLO · 2026 · STORY, CHARACTERS, RIG, ANIMATION, LIGHTING">
-        <div class="case"><div class="spine"><b>AP</b><span>APPOT</span></div><div class="cover"><img src="img/cover_ap.jpg" alt="APPOT cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/appot_card.mp4"></video></div></div>
+        <div class="case"><div class="spine"><b>AP</b><span>APPOT</span></div><div class="cover"><img src="cover_appot.jpg" alt="APPOT cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/appot_card.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <span class="label">APPOT</span>
         <p class="sum">A 270° stereo animated short made for the CAVERN, an immersive room at CMU.</p>
       </a>
     </div>
     <div class="infobar">
       <span class="t px" id="sT">BEYOND TCG</span>
-      <span class="d vt" id="sD">CARD GAME · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE</span>
+      <span class="d vt" id="sD">CARD GAME · UNITY · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE</span>
       <a class="btn" id="sL" href="beyond-tcg.html">OPEN</a>
     </div>
   </div>
@@ -251,19 +262,19 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     <div class="sechead"><h2 class="px">MORE 3D &amp; VFX</h2><a class="vt" href="3d.html">SEE ALL →</a></div>
     <div class="more4">
       <a class="slot" href="3d.html">
-        <div class="case"><div class="spine"><b>TB</b><span>TORCHBEARER</span></div><div class="cover"><img src="img/cover_tb.jpg" alt="The TorchBearer pigeon" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/tb_pigeon_fly.mp4"></video></div></div>
-        <div class="meta"><span class="k vt">CAVERN VR GAME · TEAM</span><span class="n px">TORCHBEARER</span><p>The pigeon (model, rig, animation), props, Shader Graph shaders and particle effects.</p></div>
+        <div class="case"><div class="spine"><b>TB</b><span>TORCHBEARER</span></div><div class="cover"><img src="img/cover_tb.jpg" alt="The TorchBearer pigeon" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/tb_pigeon_fly.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
+        <div class="meta"><span class="k vt">CAVERN VR GAME · UNITY · TEAM</span><span class="n px">TORCHBEARER</span><p>The pigeon (model, rig, animation), props, Shader Graph shaders and particle effects.</p></div>
       </a>
       <a class="slot" href="3d.html">
-        <div class="case"><div class="spine"><b>OM</b><span>OMNI</span></div><div class="cover"><img src="img/cover_om.jpg" alt="A MetaHuman face from Omni" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/omni_face.mp4"></video></div></div>
+        <div class="case"><div class="spine"><b>OM</b><span>OMNI</span></div><div class="cover"><img src="img/cover_om.jpg" alt="A MetaHuman face from Omni" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/omni_face.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <div class="meta"><span class="k vt">UNREAL SHORT · TEAM</span><span class="n px">OMNI</span><p>MetaHuman characters, motion capture and animation for a 6-minute short.</p></div>
       </a>
       <a class="slot" href="vfx.html">
-        <div class="case"><div class="spine"><b>FM</b><span>FIRE MAGIC</span></div><div class="cover"><img src="img/cover_fx.jpg" alt="A fire spell effect" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/fx_spell.mp4"></video></div></div>
-        <div class="meta"><span class="k vt">REAL-TIME VFX · SOLO</span><span class="n px">FIRE MAGIC</span><p>A Niagara fire spell with a magic circle, swirling flames and a final burst.</p></div>
+        <div class="case"><div class="spine"><b>FM</b><span>FIRE MAGIC</span></div><div class="cover"><img src="img/cover_fx.jpg" alt="A fire spell effect" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/fx_spell.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
+        <div class="meta"><span class="k vt">REAL-TIME VFX · UNREAL · SOLO</span><span class="n px">FIRE MAGIC</span><p>A Niagara fire spell with a magic circle, swirling flames and a final burst.</p></div>
       </a>
       <a class="slot" href="vfx.html">
-        <div class="case"><div class="spine"><b>NB</b><span>NEBULA</span></div><div class="cover"><img src="img/cover_nb.jpg" alt="A volumetric nebula" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/nebula.mp4"></video></div></div>
+        <div class="case"><div class="spine"><b>NB</b><span>NEBULA</span></div><div class="cover"><img src="img/cover_nb.jpg" alt="A volumetric nebula" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/nebula.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <div class="meta"><span class="k vt">SPACE VISUAL · SOLO</span><span class="n px">NEBULA</span><p>A procedural volumetric nebula and a slow camera move through it.</p></div>
       </a>
     </div>
@@ -376,6 +387,17 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     if (v && v.src) v.pause();
     slot.classList.remove('playing');
   }
+
+  all('.slot').forEach(function (sl) {
+    var c = sl.querySelector('.case'); if (!c) return;
+    sl.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      c.style.setProperty('--gx', (130 - x * 160).toFixed(1) + '%');
+      sl.classList.add('glare');
+    });
+    sl.addEventListener('mouseleave', function () { c.style.removeProperty('--gx'); sl.classList.remove('glare'); });
+  });
   var shelf = all('#shelf .slot');
   function select(slot) {
     shelf.forEach(function (s) { if (s !== slot) { s.classList.remove('sel'); stop(s); } });

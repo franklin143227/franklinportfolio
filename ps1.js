@@ -46,14 +46,28 @@
   /* VFX skill cards: play on hover, or when on screen for touch screens */
   var hover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   each('.skill', function (card) {
-    var v = card.querySelector('video'); if (!v) return;
-    function on() { playVideo(v); card.classList.add('playing'); }
-    function off() { v.pause(); card.classList.remove('playing'); }
+    var vs = card.querySelectorAll('video'); if (!vs.length) return;
+    function on() { if (card.classList.contains('flipped')) return; Array.prototype.forEach.call(vs, playVideo); card.classList.add('playing'); }
+    function off() { Array.prototype.forEach.call(vs, function (v) { v.pause(); }); card.classList.remove('playing'); }
     if (hover) {
       card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off);
       card.addEventListener('focusin', on); card.addEventListener('focusout', off);
     } else if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) on(); else off(); }); }, { threshold: 0.6 }).observe(card);
     }
+  });
+
+  /* Skill cards: SHOW NODES flips the picture to the node graph */
+  each('.skill.has-flip', function (card) {
+    var btn = card.querySelector('.flipbtn'), note = card.querySelector('.back-note');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = !card.classList.contains('flipped');
+      card.classList.toggle('flipped', on);
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? 'SHOW EFFECT' : 'SHOW NODES';
+      if (note) note.hidden = !on;
+      each('video', function (v) { if (on) v.pause(); }, card);
+    });
   });
 })();
