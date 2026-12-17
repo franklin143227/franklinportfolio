@@ -16,11 +16,10 @@
     <a class="brand" href="index.html">FRANK LIN</a>
     <nav aria-label="Main">
       <a href="index.html#work">WORK</a>
-      <a href="3d.html">3D</a>
-      <a href="vfx.html">VFX</a>
       <a href="lighting.html" aria-current="page">LIGHTING</a>
+      <a href="vfx.html">VFX</a>
       <a href="film.html">FILM</a>
-      <a href="#contact">CONTACT</a>
+      <a href="index.html#about">ABOUT</a>
     </nav>
   </div>
 </header>
@@ -29,18 +28,29 @@
     <div class="crumb"><a href="index.html">← HOME</a></div>
     <span class="label">Lighting and rendering</span>
     <h1>Lighting, rendering and compositing</h1>
-    <p class="lede">I light shots to guide the eye and set the mood, from 270° stereo renders and stylized character scenes to 16mm film sets.</p>
+    <p class="lede">I light shots to guide the eye and set the mood, from 270° stereo renders and stylized character scenes to 16mm film sets. Each scene below has a graphics settings menu: switch the passes to see a shot go from no lighting to the final frame.</p>
   </section>
   <section class="wrap area" style="padding-top:44px">
     <div class="demo-reel" style="margin-bottom:64px"><div class="media r-169"><video data-src="lighting_reel.mp4" poster="lighting_reel.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="35-second lighting reel: Girls Trip, Backrooms, the Alien vs Mech poster and APPOT, each with a final shot and a lighting breakdown"></video></div><p class="caption">Lighting reel 2026 · 35 seconds</p></div>
     <div class="fx-sec first">
       <div class="fx-head"><h2>Girls Trip</h2><p class="meta">Blender · look development and lighting</p></div>
       <p class="lt-intro">A miniature 3D version of an album cover, lit to match its soft pink and purple mood. <a class="fx-link" href="girls-trip.html">See project →</a></p>
-      <h3 class="lt-sub">Light rig</h3>
-      <div class="fx-grid three">
-      <figure class="fx "><div class="media" style="aspect-ratio:1100/1100"><img src="img/gt_rig_clay.jpg" width="1100" height="1100" alt="Girls Trip scene in clay with the light rig visible: area and spot lights around the car" loading="lazy"></div><figcaption><h3>1. Clay and light rig</h3><p class="meta">Blender viewport</p><p>Area lights and spot lights placed around the car and the girl, with a painted sky card behind.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:1100/1100"><img src="img/gt_rig_mat.jpg" width="1100" height="1100" alt="Girls Trip scene with materials in the viewport and the light rig visible" loading="lazy"></div><figcaption><h3>2. Materials</h3><p class="meta">Viewport look development</p><p>Materials and colors checked before the lighting pass.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:1100/1100"><img src="img/gt_rig_lit.jpg" width="1100" height="1100" alt="Girls Trip scene in rendered view with pink and purple lighting" loading="lazy"></div><figcaption><h3>3. Lighting pass</h3><p class="meta">Rendered view</p><p>The pink and purple mood from the album cover, built with the lights.</p></figcaption></figure>
+      <h3 class="lt-sub">Lighting passes</h3>
+      <div class="gfx" data-gfx>
+        <div class="gfx-view" style="aspect-ratio:1/1">
+          <img data-p="0" src="img/gt_rig_clay.jpg" alt="Girls Trip scene in clay with the light rig visible: area and spot lights around the car" loading="lazy">
+          <img data-p="1" src="img/gt_rig_mat.jpg" alt="Girls Trip scene with materials in the viewport and the light rig visible" loading="lazy">
+          <img data-p="2" src="img/gt_rig_lit.jpg" alt="Girls Trip scene in rendered view with pink and purple lighting" loading="lazy">
+        </div>
+        <div class="gfx-panel">
+          <p class="gfx-title">GRAPHICS SETTINGS</p>
+          <p class="gfx-scene">GIRLS TRIP</p>
+          <div class="gfx-row"><span>LIGHTING</span><div class="gfx-opts" role="group" aria-label="Lighting"><button type="button" data-p="0" aria-pressed="false">CLAY</button><button type="button" data-p="1" aria-pressed="false">MATERIALS</button><button type="button" data-p="2" aria-pressed="true">FULL</button></div></div>
+          <p class="gfx-note" data-p="0" hidden><b>Clay and light rig.</b> Area lights and spot lights placed around the car and the girl, with a painted sky card behind.</p>
+          <p class="gfx-note" data-p="1" hidden><b>Materials.</b> Materials and colors checked in the viewport before the lighting pass.</p>
+          <p class="gfx-note" data-p="2"><b>Full lighting.</b> The pink and purple mood from the album cover, built with the lights.</p>
+          <p class="gfx-foot">CLICK A SETTING, OR USE ← →</p>
+        </div>
       </div>
       <h3 class="lt-sub">Final</h3>
       <div class="fx-grid">
@@ -53,11 +63,22 @@
       <h3 class="lt-sub">The animation</h3>
       <div class="bk-hero" style="margin-bottom:12px"><div class="media r-vert"><video data-src="vid/backrooms_full.mp4" poster="vid/backrooms_full.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The full Backrooms animation: a walk through empty yellow office rooms, a long-armed creature in a bowler hat runs out, then its red face fills the frame"></video></div></div>
       <p class="caption">The full animation. Tap the speaker to turn on sound.</p>
-      <h3 class="lt-sub">From clay to final</h3>
-      <div class="fx-grid three">
-      <figure class="fx "><div class="media" style="aspect-ratio:597/1094"><img src="img/bk_clay.jpg" width="597" height="1094" alt="Backrooms scene in gray clay: walls, fallen chairs, a stop sign and a figure" loading="lazy"></div><figcaption><h3>1. Clay</h3><p class="meta">Layout and shapes</p><p>The rooms and props in plain clay, before materials and light.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:597/1087"><img src="img/bk_mat.jpg" width="597" height="1087" alt="Backrooms scene with materials and flat light" loading="lazy"></div><figcaption><h3>2. Materials</h3><p class="meta">Before lighting and compositing</p><p>Yellow wallpaper, carpet and ceiling tiles, lit flat.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:900/1650"><img src="img/bk_final.jpg" width="900" height="1650" alt="Backrooms teaser frame with buzzing ceiling lights, deep shadows and a dark figure" loading="lazy"></div><figcaption><h3>3. Final frame</h3><p class="meta">Lit and composited</p><p>Some ceiling lights off, hard shadows and a sick yellow green grade.</p></figcaption></figure>
+      <h3 class="lt-sub">Lighting passes</h3>
+      <div class="gfx" data-gfx>
+        <div class="gfx-view" style="aspect-ratio:597/1094">
+          <img data-p="0" src="img/bk_clay.jpg" alt="Backrooms scene in gray clay: walls, fallen chairs, a stop sign and a figure" loading="lazy">
+          <img data-p="1" src="img/bk_mat.jpg" alt="Backrooms scene with materials and flat light" loading="lazy">
+          <img data-p="2" src="img/bk_final.jpg" alt="Backrooms teaser frame with buzzing ceiling lights, deep shadows and a dark figure" loading="lazy">
+        </div>
+        <div class="gfx-panel">
+          <p class="gfx-title">GRAPHICS SETTINGS</p>
+          <p class="gfx-scene">BACKROOMS</p>
+          <div class="gfx-row"><span>LIGHTING</span><div class="gfx-opts" role="group" aria-label="Lighting"><button type="button" data-p="0" aria-pressed="false">OFF</button><button type="button" data-p="1" aria-pressed="false">FLAT</button><button type="button" data-p="2" aria-pressed="true">FINAL</button></div></div>
+          <p class="gfx-note" data-p="0" hidden><b>Clay.</b> The rooms and props in plain clay, before materials and light.</p>
+          <p class="gfx-note" data-p="1" hidden><b>Materials, flat light.</b> Yellow wallpaper, carpet and ceiling tiles, lit flat.</p>
+          <p class="gfx-note" data-p="2"><b>Lit and composited.</b> Some ceiling lights off, hard shadows and a sick yellow green grade.</p>
+          <p class="gfx-foot">CLICK A SETTING, OR USE ← →</p>
+        </div>
       </div>
       <h3 class="lt-sub">The last shot, viewport to final</h3>
       <div class="bk-pair">
@@ -76,17 +97,39 @@
     <div class="fx-sec">
       <div class="fx-head"><h2>Beyond TCG: Alien vs Mech</h2><p class="meta">Blender · lighting, rendering and compositing</p></div>
       <p class="lt-intro">I light, render and composite the Alien vs Mech poster, from the light rig to the final frame. <a class="fx-link" href="beyond-tcg.html">See project →</a></p>
-      <h3 class="lt-sub">Poster, light rig</h3>
-      <div class="fx-grid">
-      <figure class="fx "><div class="media" style="aspect-ratio:850/1000"><img src="img/tcg_rig_mat.jpg" width="850" height="1000" alt="Alien vs Mech poster in the viewport with materials, smoke and the light rig visible" loading="lazy"></div><figcaption><h3>Materials and light rig</h3><p class="meta">Blender viewport</p><p>The lights placed around the mech and the alien before the lighting pass.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:850/1000"><img src="img/tcg_rig_lit.jpg" width="850" height="1000" alt="Alien vs Mech poster in rendered view with blue and pink lighting" loading="lazy"></div><figcaption><h3>Lighting pass</h3><p class="meta">Rendered view</p><p>Cool blue fill, pink rim and glow from the alien, and haze in the background.</p></figcaption></figure>
+      <h3 class="lt-sub">Poster lighting</h3>
+      <div class="gfx" data-gfx>
+        <div class="gfx-view" style="aspect-ratio:850/1000">
+          <img data-p="0" src="img/tcg_rig_mat.jpg" alt="Alien vs Mech poster in the viewport with materials, smoke and the light rig visible" loading="lazy">
+          <img data-p="1" src="img/tcg_rig_lit.jpg" alt="Alien vs Mech poster in rendered view with blue and pink lighting" loading="lazy">
+        </div>
+        <div class="gfx-panel">
+          <p class="gfx-title">GRAPHICS SETTINGS</p>
+          <p class="gfx-scene">ALIEN VS MECH POSTER</p>
+          <div class="gfx-row"><span>LIGHTING</span><div class="gfx-opts" role="group" aria-label="Lighting"><button type="button" data-p="0" aria-pressed="false">RIG</button><button type="button" data-p="1" aria-pressed="true">FULL</button></div></div>
+          <p class="gfx-note" data-p="0" hidden><b>Materials and light rig.</b> The lights placed around the mech and the alien before the lighting pass.</p>
+          <p class="gfx-note" data-p="1"><b>Lighting pass.</b> Cool blue fill, pink rim and glow from the alien, and haze in the background.</p>
+          <p class="gfx-foot">CLICK A SETTING, OR USE ← →</p>
+        </div>
       </div>
-      <h3 class="lt-sub">Poster, step by step</h3>
-      <div class="steps4">
-        <figure><div class="media r-vert"><video data-src="vid/tcg_step1.mp4" poster="vid/tcg_step1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gray blockout of the mech punching the alien"></video></div><figcaption class="meta">1. Blockout</figcaption></figure>
-        <figure><div class="media r-vert"><video data-src="vid/tcg_step2.mp4" poster="vid/tcg_step2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lit render with smoke and a yellow flame"></video></div><figcaption class="meta">2. Materials, smoke and fire</figcaption></figure>
-        <figure><div class="media r-vert"><video data-src="vid/tcg_step3.mp4" poster="vid/tcg_step3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Moody purple lighting pass of the fight"></video></div><figcaption class="meta">3. Lighting and mood</figcaption></figure>
-        <figure><div class="media r-vert"><video data-src="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Final manga-style frame with outlines and speed lines"></video></div><figcaption class="meta">4. Final poster</figcaption></figure>
+      <h3 class="lt-sub">Render passes</h3>
+      <div class="gfx" data-gfx>
+        <div class="gfx-view" style="aspect-ratio:9/16">
+          <video data-p="0" data-lazy="vid/tcg_step1.mp4" poster="vid/tcg_step1.jpg" muted loop playsinline preload="none" aria-label="Gray blockout of the mech punching the alien"></video>
+          <video data-p="1" data-lazy="vid/tcg_step2.mp4" poster="vid/tcg_step2.jpg" muted loop playsinline preload="none" aria-label="Lit render with smoke and a yellow flame"></video>
+          <video data-p="2" data-lazy="vid/tcg_step3.mp4" poster="vid/tcg_step3.jpg" muted loop playsinline preload="none" aria-label="Moody purple lighting pass of the fight"></video>
+          <video data-p="3" data-lazy="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" muted loop playsinline preload="none" aria-label="Final manga-style frame with outlines and speed lines"></video>
+        </div>
+        <div class="gfx-panel">
+          <p class="gfx-title">GRAPHICS SETTINGS</p>
+          <p class="gfx-scene">ALIEN VS MECH, ANIMATED</p>
+          <div class="gfx-row"><span>RENDER PASS</span><div class="gfx-opts" role="group" aria-label="Render Pass"><button type="button" data-p="0" aria-pressed="false">BLOCKOUT</button><button type="button" data-p="1" aria-pressed="false">MATERIALS</button><button type="button" data-p="2" aria-pressed="false">LIGHTING</button><button type="button" data-p="3" aria-pressed="true">COMP</button></div></div>
+          <p class="gfx-note" data-p="0" hidden><b>Blockout.</b> Gray shapes and the animation timing, no materials or light.</p>
+          <p class="gfx-note" data-p="1" hidden><b>Materials, smoke and fire.</b> Surfaces, smoke and the flame on the fist.</p>
+          <p class="gfx-note" data-p="2" hidden><b>Lighting and mood.</b> A purple lighting pass that sets the mood of the fight.</p>
+          <p class="gfx-note" data-p="3"><b>Final.</b> Composited in a manga style with outlines and speed lines.</p>
+          <p class="gfx-foot">CLICK A SETTING, OR USE ← →</p>
+        </div>
       </div>
       <h3 class="lt-sub">Poster compositing</h3>
       <div class="fx-grid">
@@ -181,5 +224,6 @@
   });
 })();
 </script>
+<script src="ps1.js"></script>
 </body>
 </html>

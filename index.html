@@ -166,10 +166,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 <section class="hero" aria-label="Characters">
   <div class="world on" data-i="0" style="background:radial-gradient(circle at 50% 45%,#1f56c4 0%,#0d2d7a 35%,#071a4a 70%,#030b24 100%)"></div>
   <div class="world" data-i="1" style="background:linear-gradient(180deg,#2a1450 0%,#c2457a 45%,#ff9a6b 70%,#3a1630 100%)"></div>
-  <div class="world" data-i="2" style="background:radial-gradient(ellipse at 50% 20%,#b8a648 0%,#6e6224 40%,#2b260c 80%,#141205 100%)"></div>
+  <div class="world" data-i="2" style="background:radial-gradient(ellipse at 50% 25%,#7d6b1c 0%,#4f4310 38%,#231d06 78%,#0e0b02 100%)"></div>
   <div class="bigname px on" data-i="0" aria-hidden="true" style="--ink-c:rgba(127,227,255,.5);font-size:min(12vw,172px)">DEFENDER</div>
   <div class="bigname px" data-i="1" aria-hidden="true" style="--ink-c:rgba(255,240,200,.6);font-size:min(21vw,300px)">ZARA</div>
-  <div class="bigname px" data-i="2" aria-hidden="true" style="--ink-c:rgba(255,245,160,.5);font-size:min(12vw,172px)">CREATURE</div>
+  <div class="bigname px" data-i="2" aria-hidden="true" style="--ink-c:rgba(255,230,120,.42);font-size:min(12vw,172px)">CREATURE</div>
   <div class="scan" style="position:absolute;inset:0"></div>
 
   <header class="topbar">
@@ -189,7 +189,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     <div class="ring"></div>
     <model-viewer class="on" data-i="0" data-model="defender.glb" alt="A Defender mech from Beyond TCG, a 3D model you can drag to look around" animation-name="Max Idle" camera-orbit="90deg 82deg 82%" min-camera-orbit="55deg 62deg auto" max-camera-orbit="125deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
     <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
-    <img data-i="2" src="img/char_creature.jpg" alt="The Backrooms creature" width="700" height="866" loading="lazy">
+    <model-viewer data-i="2" data-model="creature.glb" alt="The Backrooms creature, a 3D model you can drag to look around" animation-name="Monster Idle" camera-orbit="0deg 84deg 104%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" exposure="1.25" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1"></model-viewer>
   </div>
   <button class="arrow prev" id="prev" aria-label="Previous character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="arrow next" id="next" aria-label="Next character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -334,7 +334,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   var chars = [
     { proj: 'BEYOND TCG', did: 'ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE', link: 'beyond-tcg.html', accent: '#7fe3ff' },
     { proj: 'GIRLS TRIP', did: 'MODEL, LOOK DEV, LIGHT, CAMERA', link: 'girls-trip.html', accent: '#fff0a8' },
-    { proj: 'BACKROOMS', did: 'MODEL, RIG, ANIMATE, LIGHT', link: 'backrooms.html', accent: '#fff27a' }
+    { proj: 'BACKROOMS', did: 'MODEL, RIG, ANIMATE, LIGHT', link: 'backrooms.html', accent: '#e6c84a' }
   ];
   var cur = 0;
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }

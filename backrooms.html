@@ -23,11 +23,10 @@
     <a class="brand" href="index.html">FRANK LIN</a>
     <nav aria-label="Main">
       <a href="index.html#work" aria-current="page">WORK</a>
-      <a href="3d.html">3D</a>
-      <a href="vfx.html">VFX</a>
       <a href="lighting.html">LIGHTING</a>
+      <a href="vfx.html">VFX</a>
       <a href="film.html">FILM</a>
-      <a href="#contact">CONTACT</a>
+      <a href="index.html#about">ABOUT</a>
     </nav>
   </div>
 </header>
@@ -64,15 +63,15 @@
       </dl>
     </div>
 
-    <h2 style="margin-top:72px;margin-bottom:10px">The creature</h2>
-    <p class="lede" style="margin-bottom:22px">A tall, thin figure with a bowler hat, a twisted neck and a red, swirling face. I rigged the body for the run and used shape keys for the face.</p>
+    <div class="stagehd"><span class="sn">STAGE 1</span><h2>THE CREATURE</h2></div>
+    <p class="lede">A tall, thin figure with a bowler hat, a twisted neck and a red, swirling face. I rigged the body for the run and used shape keys for the face.</p>
       <div class="bk-pair">
         <figure><div class="media" style="aspect-ratio:1200/944"><video data-src="vid/bk_shapekeys.mp4" poster="vid/bk_shapekeys.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Shape keys in Blender: the closed red face stretches open into a wide grin"></video></div><figcaption><h3>Face shape keys</h3><p class="meta">Blender shape keys</p><p>The closed face stretches open into a wide grin. I animated this shape key for the last shot.</p></figcaption></figure>
         <figure><div class="media" style="aspect-ratio:700/1192"><img src="img/bk_char_full.jpg" width="700" height="1192" alt="The full creature in Blender with its rig: bowler hat, red face, long thin arms and a dark suit" loading="lazy"></div><figcaption><h3>Full body and rig</h3><p class="meta">Blender armature</p><p>Long arms and legs with IK controls for the hands and feet.</p></figcaption></figure>
       </div>
 
-    <h2 style="margin-top:72px;margin-bottom:10px">From rig to final shot</h2>
-    <p class="lede" style="margin-bottom:22px">How a shot moves from the rig to the final frame: pose the creature, check materials, light it, then composite.</p>
+    <div class="stagehd"><span class="sn">STAGE 2</span><h2>FROM RIG TO FINAL SHOT</h2></div>
+    <p class="lede">How a shot moves from the rig to the final frame: pose the creature, check materials, light it, then composite.</p>
     <div class="bk-row">
       <figure style="flex:1.5837"><div class="media" style="aspect-ratio:1400/884"><img src="img/bk_rig_xray.jpg" width="1400" height="884" alt="The creature in X-ray view inside the rooms, posed mid-run with the rig controls visible" loading="lazy"></div><figcaption><h3>1. Rig</h3><p>Posed in X-ray view, right inside the generated rooms.</p></figcaption></figure>
       <figure style="flex:1.6204"><div class="media" style="aspect-ratio:1400/864"><img src="img/bk_shot1_view.jpg" width="1400" height="864" alt="Blender viewport: the creature mid-run in the yellow rooms with its materials" loading="lazy"></div><figcaption><h3>2. Materials</h3><p>The same pose with materials and flat viewport light.</p></figcaption></figure>
@@ -80,31 +79,38 @@
       <figure style="flex:1.1667"><div class="media" style="aspect-ratio:700/600"><img src="img/bk_shot2_final_crop.jpg" width="700" height="600" alt="Final frame: the red swirling face grins under the dark bowler hat" loading="lazy"></div><figcaption><h3>4. Final</h3><p>Lit and composited. Only the face catches the light.</p></figcaption></figure>
     </div>
 
-    <h2 style="margin-top:72px;margin-bottom:22px">From clay to final</h2>
-      <div class="fx-grid three">
-      <figure class="fx "><div class="media" style="aspect-ratio:597/1094"><img src="img/bk_clay.jpg" width="597" height="1094" alt="Backrooms scene in gray clay: walls, fallen chairs, a stop sign and a figure" loading="lazy"></div><figcaption><h3>1. Clay</h3><p class="meta">Layout and shapes</p><p>The rooms and props in plain clay, before materials and light.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:597/1087"><img src="img/bk_mat.jpg" width="597" height="1087" alt="Backrooms scene with materials and flat light" loading="lazy"></div><figcaption><h3>2. Materials</h3><p class="meta">Before lighting and compositing</p><p>Yellow wallpaper, carpet and ceiling tiles, lit flat.</p></figcaption></figure>
-      <figure class="fx "><div class="media" style="aspect-ratio:900/1650"><img src="img/bk_final.jpg" width="900" height="1650" alt="Backrooms teaser frame with buzzing ceiling lights, deep shadows and a dark figure" loading="lazy"></div><figcaption><h3>3. Final frame</h3><p class="meta">Lit and composited</p><p>Some ceiling lights off, hard shadows and a sick yellow green grade.</p></figcaption></figure>
+    <div class="stagehd"><span class="sn">STAGE 3</span><h2>CLAY TO FINAL</h2></div>
+    <div class="ba-wrap">
+      <div class="ba" style="aspect-ratio:597/1094">
+        <img src="img/bk_clay.jpg" alt="Backrooms scene in gray clay: walls, fallen chairs, a stop sign and a figure" loading="lazy">
+        <img class="after" src="img/bk_final.jpg" alt="Final frame with buzzing ceiling lights, deep shadows and a dark figure" loading="lazy">
+        <span class="tag l">CLAY</span><span class="tag r">FINAL</span>
+        <span class="bar"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare clay and final">
+        <span class="knob">◀▶</span>
       </div>
+      <div><p>The rooms and props in plain clay, then the final frame: yellow wallpaper and carpet, some ceiling lights off, hard shadows and a sick yellow green grade.</p><p class="hint">DRAG THE HANDLE TO COMPARE</p></div>
+    </div>
 
-    <h2 style="margin-top:72px;margin-bottom:22px">Procedural rooms</h2>
+    <div class="stagehd"><span class="sn">STAGE 4</span><h2>PROCEDURAL ROOMS</h2></div>
       <div class="fx-grid">
       <figure class="fx "><div class="media" style="aspect-ratio:1480/750"><img src="img/bk_layout.jpg" width="1480" height="750" alt="Wireframe top view of the generated maze of rooms and walls" loading="lazy"></div><figcaption><h3>Generated layout</h3><p class="meta">Geometry Nodes output</p><p>The whole floor plan comes from the node setup. A new seed gives a new maze of rooms.</p></figcaption></figure>
       <figure class="fx "><div class="media" style="aspect-ratio:1400/1030"><img src="img/bk_room.jpg" width="1400" height="1030" alt="Inside the generated rooms in the Blender viewport: yellow wallpaper, a ceiling light and dark doorways" loading="lazy"></div><figcaption><h3>Inside the rooms</h3><p class="meta">Blender viewport</p><p>Doorways cut into the walls lead into dark rooms, which keeps the space feeling endless.</p></figcaption></figure>
       <figure class="fx wide"><div class="media" style="aspect-ratio:1865/1000"><img src="img/bk_geo_nodes.jpg" width="1865" height="1000" alt="Blender Geometry Nodes graph with groups for the outer shell, the walls, subtracting walls and wall cutouts" loading="lazy"></div><figcaption><h3>Geometry Nodes</h3><p class="meta">Procedural rooms</p><p>One node setup builds the rooms: an outer shell with floor and ceiling materials, walls from a grid, walls removed with noise and wave textures, and cutouts scattered and booleaned in. Width, depth, height and a seed change the layout, and stored attributes control which ceiling lights are on.</p></figcaption></figure>
       </div>
 
-    <h2 style="margin-top:72px;margin-bottom:22px">Controlling the lights</h2>
+    <div class="stagehd"><span class="sn">STAGE 5</span><h2>CONTROLLING THE LIGHTS</h2></div>
       <div class="fx-grid">
       <figure class="fx wide"><div class="media" style="aspect-ratio:1990/828"><img src="img/bk_light_shader.jpg" width="1990" height="828" alt="Blender shader nodes for the ceiling tiles: a Brick Texture grid, White Noise from a LightSeed attribute and a Less Than node feed the emission" loading="lazy"></div><figcaption><h3>Ceiling light control</h3><p class="meta">Shader nodes</p><p>The ceiling material splits the tiles into a grid with a Brick Texture. White Noise driven by the LightSeed attribute and a Less Than threshold decide which panels glow, and the LightOn attribute from Geometry Nodes sets how many are on. I can choose when and where the lights turn on.</p></figcaption></figure>
       </div>
 
-    <h2 style="margin-top:72px;margin-bottom:22px">Compositing</h2>
+    <div class="stagehd"><span class="sn">STAGE 6</span><h2>COMPOSITING</h2></div>
       <div class="fx-grid">
       <figure class="fx wide"><div class="media" style="aspect-ratio:2530/500"><img src="img/bk_comp_nodes.jpg" width="2530" height="500" alt="Blender compositor nodes: Tune Image, Dithering, Vignette, Streaks, Bloom and Film Grain" loading="lazy"></div><figcaption><h3>Compositing</h3><p class="meta">Blender compositor</p><p>Tune Image boosts the color, then Bayer dithering, a vignette, light streaks, bloom and Super 35mm film grain give the old camera look.</p></figcaption></figure>
       </div>
 
   </section>
+  <section class="wrap" aria-labelledby="credits"><div class="roll"><h2 id="credits">CREDITS</h2><div><h3>A SOLO PROJECT BY</h3><div class="who">FRANK LIN</div><ul><li>Creature design and modeling</li><li>Rigging and shape keys</li><li>Animation</li><li>Procedural rooms in Geometry Nodes</li><li>Lighting and light control shader</li><li>Compositing</li></ul></div><span class="end">THANKS FOR PLAYING</span></div></section>
   <section class="wrap area">
     <a class="nextstage" href="appot.html"><span><span class="k">NEXT STAGE</span><span class="n">APPOT</span></span><span class="go">CONTINUE →</span></a>
   </section>
@@ -163,5 +169,6 @@
   });
 })();
 </script>
+<script src="ps1.js"></script>
 </body>
 </html>

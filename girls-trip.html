@@ -16,11 +16,10 @@
     <a class="brand" href="index.html">FRANK LIN</a>
     <nav aria-label="Main">
       <a href="index.html#work" aria-current="page">WORK</a>
-      <a href="3d.html">3D</a>
-      <a href="vfx.html">VFX</a>
       <a href="lighting.html">LIGHTING</a>
+      <a href="vfx.html">VFX</a>
       <a href="film.html">FILM</a>
-      <a href="#contact">CONTACT</a>
+      <a href="index.html#about">ABOUT</a>
     </nav>
   </div>
 </header>
@@ -54,8 +53,8 @@
       </div>
     </div>
 
-    <h2 style="margin-top:72px;margin-bottom:10px">From cover to 3D</h2>
-    <p class="lede" style="margin-bottom:22px">The original album cover, then my wireframe, clay model and final materials.</p>
+    <div class="stagehd"><span class="sn">STAGE 1</span><h2>FROM COVER TO 3D</h2></div>
+    <p class="lede">The original album cover, then my wireframe, clay model and final materials.</p>
     <div class="gt-steps">
       <figure><div class="media gt-ref"><img src="img/gt_cover.jpg" width="316" height="316" alt="Original album cover: Zara Larsson lying on a pink sports car under a pink sky" loading="lazy"></div><figcaption class="meta">1. Reference: the original album cover</figcaption></figure>
       <figure><div class="media gt-tall"><img src="img/gt_wire.jpg" width="568" height="994" alt="Wireframe view of the character, hair and car in Blender showing the topology" loading="lazy"></div><figcaption class="meta">2. Wireframe: clean topology</figcaption></figure>
@@ -63,7 +62,41 @@
       <figure><div class="media gt-tall"><img src="img/gt_material.jpg" width="680" height="1212" alt="The same scene in Blender with blond hair, skin, jewelry and a pink car" loading="lazy"></div><figcaption class="meta">4. Materials and color</figcaption></figure>
     </div>
     <p class="caption" style="margin-top:22px">Fan art. The album and cover belong to Zara Larsson and her label.</p>
+
+    <div class="stagehd"><span class="sn">STAGE 2</span><h2>CLAY TO COLOR</h2></div>
+    <div class="ba-wrap">
+      <div class="ba" style="aspect-ratio:680/1196">
+        <img src="img/gt_clay.jpg" alt="Gray clay render of the chibi character on the car" loading="lazy">
+        <img class="after" src="img/gt_material.jpg" alt="The same scene with blond hair, skin, jewelry and a pink car" loading="lazy">
+        <span class="tag l">CLAY</span><span class="tag r">COLOR</span>
+        <span class="bar"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare clay and color">
+        <span class="knob">◀▶</span>
+      </div>
+      <div><p>The same shot before and after look development: plain clay for checking the shapes and pose, then hair, skin, jewelry and the glossy pink car.</p><p class="hint">DRAG THE HANDLE TO COMPARE</p></div>
+    </div>
+
+    <div class="stagehd"><span class="sn">STAGE 3</span><h2>LIGHTING</h2></div>
+    <p class="lede">Switch the passes to see the scene go from the light rig to the final pink and purple mood.</p>
+    <div class="gfx" data-gfx>
+        <div class="gfx-view" style="aspect-ratio:1/1">
+          <img data-p="0" src="img/gt_rig_clay.jpg" alt="Girls Trip scene in clay with the light rig visible" loading="lazy">
+          <img data-p="1" src="img/gt_rig_mat.jpg" alt="Girls Trip scene with materials in the viewport and the light rig visible" loading="lazy">
+          <img data-p="2" src="img/gt_rig_lit.jpg" alt="Girls Trip scene in rendered view with pink and purple lighting" loading="lazy">
+        </div>
+        <div class="gfx-panel">
+          <p class="gfx-title">GRAPHICS SETTINGS</p>
+          <p class="gfx-scene">GIRLS TRIP</p>
+          <div class="gfx-row"><span>LIGHTING</span><div class="gfx-opts" role="group" aria-label="Lighting"><button type="button" data-p="0" aria-pressed="false">CLAY</button><button type="button" data-p="1" aria-pressed="false">MATERIALS</button><button type="button" data-p="2" aria-pressed="true">FULL</button></div></div>
+          <p class="gfx-note" data-p="0" hidden><b>Clay and light rig.</b> Area lights and spot lights placed around the car and the girl, with a painted sky card behind.</p>
+          <p class="gfx-note" data-p="1" hidden><b>Materials.</b> Materials and colors checked in the viewport before the lighting pass.</p>
+          <p class="gfx-note" data-p="2"><b>Full lighting.</b> The pink and purple mood from the album cover, built with the lights.</p>
+          <p class="gfx-foot">CLICK A SETTING, OR USE ← →</p>
+        </div>
+      </div>
   </section>
+  <section class="wrap" aria-labelledby="credits"><div class="roll"><h2 id="credits">CREDITS</h2><div><h3>CHARACTER, CAR, LOOK DEV AND LIGHTING</h3><div class="who">FRANK LIN</div><ul><li>Character modeling and sculpting</li><li>Car modeling</li><li>Scene, materials and lighting</li><li>Camera animation</li></ul></div><div><h3>ORIGINAL ALBUM COVER</h3><ul><li>Zara Larsson and her label</li></ul></div><span class="end">THANKS FOR PLAYING</span></div></section>
+  
   <section class="wrap area">
     <a class="nextstage" href="backrooms.html"><span><span class="k">NEXT STAGE</span><span class="n">BACKROOMS</span></span><span class="go">CONTINUE →</span></a>
   </section>
@@ -122,5 +155,6 @@
   });
 })();
 </script>
+<script src="ps1.js"></script>
 </body>
 </html>

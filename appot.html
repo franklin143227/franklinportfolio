@@ -119,6 +119,7 @@
   .film-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--orange); color: var(--ink); font-weight: 700; padding: 12px 22px; border-radius: 999px; width: fit-content; }
   .ending .footer-in { margin: 0; }
   .ending + .footer { margin-top: 0; }
+  .label.stg b { font-family: var(--f-display); font-size: 12px; font-weight: 400; color: var(--ink); background: var(--accent-hi); padding: 2px 7px; margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -128,11 +129,10 @@
     <a class="brand" href="index.html">FRANK LIN</a>
     <nav aria-label="Main">
       <a href="index.html#work" aria-current="page">WORK</a>
-      <a href="3d.html">3D</a>
-      <a href="vfx.html">VFX</a>
       <a href="lighting.html">LIGHTING</a>
+      <a href="vfx.html">VFX</a>
       <a href="film.html">FILM</a>
-      <a href="#contact">CONTACT</a>
+      <a href="index.html#about">ABOUT</a>
     </nav>
   </div>
 </header>
@@ -177,7 +177,7 @@
         <img src="img/02_cavern_room.jpg" width="2000" height="1125" alt="A person standing in the CAVERN, a dark room where a curved projection wall wraps around them showing a colorful market scene">
       </figure>
       <div class="head">
-        <span class="label">The canvas</span>
+        <span class="label stg"><b>STAGE 1</b> The canvas</span>
         <h2 id="cavern">What is the CAVERN?</h2>
         <p>The CAVERN is a room at CMU where the screen wraps 270° around you, and everything is in 3D with glasses. So I didn't make a film for a rectangle, I made one for a whole room.</p>
       </div>
@@ -188,7 +188,7 @@
   <section class="block wrap" aria-labelledby="story">
     <div class="split">
       <div class="head">
-        <span class="label">Picking the story</span>
+        <span class="label stg"><b>STAGE 2</b> Picking the story</span>
         <h2 id="story">The story</h2>
         <p>I read 13 short stories and picked Appot. Running is perfect for a 270° room, because the whole world can rush past you. The cause and effect is simple: eat the fruit, can't stop, water fixes it.</p>
         <p>I turned it into a script and a shot list, and planned every shot for the left, center and right wall. I also added a new opening and ending: Gilbert starts alone at the playground and ends with the same kids around him.</p>
@@ -216,7 +216,7 @@
   <!-- 4. Gilbert -->
   <section class="block wrap" aria-labelledby="gilbert">
     <div class="head">
-      <span class="label">Character</span>
+      <span class="label stg"><b>STAGE 3</b> Character</span>
       <h2 id="gilbert">Meet Gilbert</h2>
       <p>Gilbert is a curious kid inventor who thinks he is very cool. Round and chubby so he feels friendly, big glasses and a lab coat so he reads as a tiny professor.</p>
     </div>
@@ -238,7 +238,7 @@
   <!-- 5. Rendering -->
   <section class="block wrap" aria-labelledby="render">
     <div class="head">
-      <span class="label">The hardest part</span>
+      <span class="label stg"><b>STAGE 4</b> The hardest part</span>
       <h2 id="render">Rendering 270° in 3D</h2>
     </div>
     <div class="split">
@@ -278,7 +278,7 @@
   <section class="block wrap" aria-labelledby="testing">
     <div class="split">
       <div class="head">
-        <span class="label">Lessons from the wall</span>
+        <span class="label stg"><b>STAGE 5</b> Lessons from the wall</span>
         <h2 id="testing">Testing in the real room</h2>
         <p>My first test on the real wall was too dark and hard to read. I learned to push colors brighter, avoid dark areas, hide seam lines behind trees, and keep action in the middle distance.</p>
       </div>
@@ -307,7 +307,7 @@
   <!-- 7. Comfort -->
   <section class="block wrap" aria-labelledby="comfort">
     <div class="head">
-      <span class="label">Directing the audience</span>
+      <span class="label stg"><b>STAGE 6</b> Directing the audience</span>
       <h2 id="comfort">Designing for comfort and attention</h2>
       <p>A fast first-person run in a 270° room can make people dizzy. The camera only moves forward, never turns or tilts, and the road gives the eye one place to rest. Cartoon speed lines make it feel fast without moving the camera faster.</p>
     </div>
@@ -335,7 +335,7 @@
   <!-- 9. Effects -->
   <section class="block wrap" aria-labelledby="fx">
     <div class="head">
-      <span class="label">Effects</span>
+      <span class="label stg"><b>STAGE 7</b> Effects</span>
       <h2 id="fx">Cartoon effects</h2>
     </div>
     <div class="fx">
@@ -357,7 +357,8 @@
       </figure>
     </div>
   </section>
-  <section class="wrap area"><a class="nextstage" href="3d.html"><span><span class="k">KEEP PLAYING</span><span class="n">MORE 3D AND ANIMATION</span></span><span class="go">CONTINUE →</span></a></section>
+<section class="wrap" aria-labelledby="credits"><div class="roll"><h2 id="credits">CREDITS</h2><div><h3>A SOLO PROJECT BY</h3><div class="who">FRANK LIN</div><ul><li>Story adaptation and script</li><li>Character design</li><li>Character modeling and rigging</li><li>Animation and scene layout</li><li>Lighting, effects and rendering</li></ul></div><div><h3>ENVIRONMENTS</h3><ul><li>Built from free asset packs, laid out, lit and color-tuned for the CAVERN</li></ul></div><div><h3>SUPERVISOR</h3><ul><li>John</li></ul></div><div><h3>MADE AT</h3><ul><li>Entertainment Technology Center, Carnegie Mellon University</li></ul></div><span class="end">THANKS FOR PLAYING</span></div></section>
+    <section class="wrap area"><a class="nextstage" href="3d.html"><span><span class="k">KEEP PLAYING</span><span class="n">MORE 3D AND ANIMATION</span></span><span class="go">CONTINUE →</span></a></section>
 </main>
 
 <!-- 10. Ending -->
@@ -471,5 +472,6 @@
   });
 })();
 </script>
+<script src="ps1.js"></script>
 </body>
 </html>
