@@ -37,9 +37,10 @@ img,video{display:block;max-width:100%;height:auto}
 .stage{position:absolute;left:50%;top:15%;width:min(420px,60vw);height:58%;transform:translateX(-50%)}
 .stage .ring{position:absolute;left:50%;bottom:-6%;width:110%;height:90px;transform:translateX(-50%);border-radius:50%;border:3px dashed var(--accent,#fff);background:radial-gradient(ellipse,rgba(255,255,255,.25),rgba(255,255,255,0) 70%)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);opacity:0;transform:scale(.96);transition:opacity .5s ease,transform .5s ease}
+.stage img{pointer-events:none}
 .stage img.on{opacity:1;transform:none}
-.stage model-viewer{position:absolute;inset:14% -30% -16%;width:auto;height:auto;opacity:0;pointer-events:none;transition:opacity .5s ease;background:transparent;--poster-color:transparent}
-.stage model-viewer.on{opacity:1;pointer-events:auto;cursor:grab}
+.stage model-viewer{position:absolute;inset:-14% -80% -16%;width:auto;height:auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s linear .5s;background:transparent;--poster-color:transparent;--progress-bar-color:var(--yellow)}
+.stage model-viewer.on{opacity:1;visibility:visible;pointer-events:auto;cursor:grab;transition:opacity .5s ease,visibility 0s}
 .stage model-viewer.on:active{cursor:grabbing}
 .arrow{position:absolute;top:44%;width:56px;height:56px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;cursor:pointer;z-index:4}
 .arrow:hover{background:var(--yellow);color:#0a1030;border-color:var(--yellow)}
@@ -163,10 +164,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 <body>
 
 <section class="hero" aria-label="Characters">
-  <div class="world on" data-i="0" style="background:radial-gradient(circle at 50% 45%,#7b2bb5 0%,#3a0f6e 35%,#14062e 70%,#08031a 100%)"></div>
+  <div class="world on" data-i="0" style="background:radial-gradient(circle at 50% 45%,#1f56c4 0%,#0d2d7a 35%,#071a4a 70%,#030b24 100%)"></div>
   <div class="world" data-i="1" style="background:linear-gradient(180deg,#2a1450 0%,#c2457a 45%,#ff9a6b 70%,#3a1630 100%)"></div>
   <div class="world" data-i="2" style="background:radial-gradient(ellipse at 50% 20%,#b8a648 0%,#6e6224 40%,#2b260c 80%,#141205 100%)"></div>
-  <div class="bigname px on" data-i="0" aria-hidden="true" style="--ink-c:rgba(255,140,240,.55);font-size:min(12vw,172px)">DEFENDER</div>
+  <div class="bigname px on" data-i="0" aria-hidden="true" style="--ink-c:rgba(127,227,255,.5);font-size:min(12vw,172px)">DEFENDER</div>
   <div class="bigname px" data-i="1" aria-hidden="true" style="--ink-c:rgba(255,240,200,.6);font-size:min(21vw,300px)">ZARA</div>
   <div class="bigname px" data-i="2" aria-hidden="true" style="--ink-c:rgba(255,245,160,.5);font-size:min(12vw,172px)">CREATURE</div>
   <div class="scan" style="position:absolute;inset:0"></div>
@@ -184,10 +185,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     </div>
   </header>
 
-  <div class="stage" id="stage" style="--accent:#ff7ae6">
+  <div class="stage" id="stage" style="--accent:#7fe3ff">
     <div class="ring"></div>
-    <img class="on" data-i="0" src="img/char_defender.jpg" alt="A Defender mech from Beyond TCG" width="700" height="866">
-    <model-viewer data-i="1" data-model="zara.glb" poster="img/char_zara.jpg" alt="Zara from Girls Trip, a 3D model you can drag to turn" camera-controls auto-rotate rotation-per-second="24deg" auto-rotate-delay="0" autoplay animation-name="Zara Idle" interaction-prompt="none" disable-zoom disable-pan touch-action="pan-y" shadow-intensity="0.7" exposure="1.05" camera-orbit="-30deg 74deg 92%"></model-viewer>
+    <model-viewer class="on" data-i="0" data-model="defender.glb" alt="A Defender mech from Beyond TCG, a 3D model you can drag to look around" animation-name="Max Idle" camera-orbit="90deg 82deg 82%" min-camera-orbit="55deg 62deg auto" max-camera-orbit="125deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
+    <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
     <img data-i="2" src="img/char_creature.jpg" alt="The Backrooms creature" width="700" height="866" loading="lazy">
   </div>
   <button class="arrow prev" id="prev" aria-label="Previous character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -202,7 +203,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 
   <div class="pick">
     <div class="tiles" role="group" aria-label="Choose a character">
-      <button class="tile on" data-i="0" aria-label="Defender, Beyond TCG" aria-pressed="true"><span class="p1 px">1P</span><img src="img/char_defender.jpg" alt=""></button>
+      <button class="tile on" data-i="0" aria-label="Defender, Beyond TCG" aria-pressed="true"><span class="p1 px">1P</span><img src="img/char_defender_3d.jpg" alt=""></button>
       <button class="tile" data-i="1" aria-label="Zara, Girls Trip" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_zara.jpg" alt=""></button>
       <button class="tile" data-i="2" aria-label="Creature, Backrooms" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_creature.jpg" alt=""></button>
     </div>
@@ -331,19 +332,18 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var chars = [
-    { proj: 'BEYOND TCG', did: 'ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE', link: 'beyond-tcg.html', accent: '#ff7ae6' },
+    { proj: 'BEYOND TCG', did: 'ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE', link: 'beyond-tcg.html', accent: '#7fe3ff' },
     { proj: 'GIRLS TRIP', did: 'MODEL, LOOK DEV, LIGHT, CAMERA', link: 'girls-trip.html', accent: '#fff0a8' },
     { proj: 'BACKROOMS', did: 'MODEL, RIG, ANIMATE, LIGHT', link: 'backrooms.html', accent: '#fff27a' }
   ];
   var cur = 0;
-  if (reduce) all('.stage model-viewer').forEach(function (m) { m.removeAttribute('auto-rotate'); });
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function show(i) {
     cur = (i + chars.length) % chars.length;
     all('.world,.bigname,.stage [data-i]').forEach(function (el) { el.classList.toggle('on', +el.dataset.i === cur); });
     var mv = document.querySelector('.stage model-viewer[data-i="' + cur + '"]');
     if (mv && !mv.getAttribute('src')) mv.setAttribute('src', mv.dataset.model);
-    document.getElementById('hint').textContent = mv ? 'DRAG TO SPIN · ← → TO SWITCH' : '← → TO SWITCH CHARACTERS';
+    document.getElementById('hint').textContent = mv ? 'DRAG TO LOOK AROUND · ← → TO SWITCH' : '← → TO SWITCH CHARACTERS';
     all('.tile').forEach(function (el) { var on = +el.dataset.i === cur; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); });
     var c = chars[cur];
     document.getElementById('cProj').textContent = c.proj;
@@ -354,6 +354,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   document.getElementById('prev').onclick = function () { show(cur - 1); };
   document.getElementById('next').onclick = function () { show(cur + 1); };
   all('.tile').forEach(function (el) { el.onclick = function () { show(+el.dataset.i); }; });
+  show(0);
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.tagName === 'MODEL-VIEWER') return;
     var hero = document.querySelector('.hero').getBoundingClientRect();
