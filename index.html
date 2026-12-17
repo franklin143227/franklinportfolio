@@ -2,147 +2,365 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Frank Lin Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank Lin · 3D Artist</title>
+<meta name="description" content="Frank Lin, 3D artist at the Entertainment Technology Center, Carnegie Mellon University. Characters, animation, rigging and lighting for games and film.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a1c;--ink:#dbe8ff;--soft:#b4c3e0;--mute:#9fb3d9;--line:#2a4680;--yellow:#ffd23f;--cyan:#7fe3ff;--orange:#ff9a3c;--red:#e23b3b;--panel:#0a1534}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yellow);color:#0a1030}
+a{color:var(--cyan)}a:hover{color:var(--yellow)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+img,video{display:block;max-width:100%;height:auto}
+.px{font-family:Silkscreen,monospace;font-weight:700}
+.vt{font-family:VT323,monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:0 64px}
+.scan{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px);pointer-events:none}
 
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:720px;max-height:1000px;overflow:hidden}
+.world{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.world.on{opacity:1}
+.bigname{position:absolute;left:0;right:0;top:17%;text-align:center;line-height:1;color:transparent;-webkit-text-stroke:3px var(--ink-c);white-space:nowrap;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.bigname.on{opacity:1;transform:none}
+.topbar{position:absolute;left:0;right:0;top:0;z-index:5}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
+.brand{font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:30px;font-size:26px}
+.nav a{color:#fff;text-decoration:none}.nav a:hover{color:var(--yellow)}
+.stage{position:absolute;left:50%;top:15%;width:min(420px,60vw);height:58%;transform:translateX(-50%)}
+.stage .ring{position:absolute;left:50%;bottom:-6%;width:110%;height:90px;transform:translateX(-50%);border-radius:50%;border:3px dashed var(--accent,#fff);background:radial-gradient(ellipse,rgba(255,255,255,.25),rgba(255,255,255,0) 70%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);opacity:0;transform:scale(.96);transition:opacity .5s ease,transform .5s ease}
+.stage img.on{opacity:1;transform:none}
+.arrow{position:absolute;top:44%;width:56px;height:56px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;cursor:pointer;z-index:4}
+.arrow:hover{background:var(--yellow);color:#0a1030;border-color:var(--yellow)}
+.arrow.prev{left:calc(50% - min(210px,30vw) - 90px)}.arrow.next{right:calc(50% - min(210px,30vw) - 90px)}
+.hint{position:absolute;left:0;right:0;top:calc(15% + 58% + 70px);margin:0;text-align:center;font-size:22px;color:#fff;opacity:.8}
+.me{position:absolute;left:64px;bottom:64px;width:420px;display:flex;flex-direction:column;gap:12px;z-index:3}
+.me h1{margin:0;font-size:56px;line-height:1;color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.me .role{margin:0;font-size:30px;line-height:1;color:#fff}
+.me p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.86)}
+.pick{position:absolute;right:64px;bottom:64px;width:360px;display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right;z-index:3}
+.tiles{display:flex;gap:10px}
+.tile{position:relative;width:64px;height:64px;padding:0;cursor:pointer;background:#000;border:3px solid rgba(255,255,255,.35)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.on{border-color:var(--yellow)}
+.tile .p1{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:11px;background:var(--red);color:#fff;padding:1px 5px;display:none}
+.tile.on .p1{display:block}
+.pick .proj{font-size:20px;color:#fff}
+.pick .did{font-size:22px;line-height:1.1;color:rgba(255,255,255,.86)}
+.btn{display:inline-block;font-family:Silkscreen,monospace;font-size:14px;color:#0a1030;background:var(--yellow);padding:10px 16px;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.45);transition:transform .15s}
+.btn:hover{color:#0a1030;transform:translate(-2px,-2px)}
+
+/* cases */
+.banner{display:inline-flex;align-items:center;gap:12px;padding:10px 40px 10px 16px;background:var(--yellow);color:#0a1030;font-size:22px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.banner small{font-size:13px;background:var(--red);color:#fff;padding:2px 7px}
+.slot{position:relative;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink)}
+.case{position:relative;display:flex;border:2px solid var(--mute);border-radius:6px;overflow:hidden;background:#0a1230;box-shadow:6px 6px 0 #02040c;transition:transform .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
+.case:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 35%)}
+.spine{width:32px;flex:none;background:#0a0f22;border-right:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:10px}
+.spine b{font-family:Silkscreen,monospace;font-size:11px;font-weight:400;color:#0a1030;background:var(--cyan);padding:2px 4px}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Silkscreen,monospace;font-weight:700;font-size:15px;color:var(--orange);white-space:nowrap}
+.cover{position:relative;flex:1;min-width:0}
+.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover video{opacity:0;transition:opacity .3s}
+.slot.playing .cover video{opacity:1}
+.slot:hover .case{transform:translateY(-12px) rotate(-1.5deg)}
+@keyframes float{0%{transform:translateY(-14px) rotate(-2deg)}50%{transform:translateY(-22px) rotate(1deg)}100%{transform:translateY(-14px) rotate(-2deg)}}
+.slot.sel .case{animation:float 2.4s ease-in-out infinite;box-shadow:0 30px 26px rgba(127,227,255,.3),6px 6px 0 #02040c}
+.slot .label{font-family:Silkscreen,monospace;font-size:15px;color:var(--mute)}
+.slot.sel .label{color:var(--yellow)}
+.main4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:24px}
+.main4 .case{aspect-ratio:302/340}
+.infobar{display:flex;align-items:center;gap:24px;padding:18px 24px;background:var(--panel);border:2px solid var(--line)}
+.infobar .t{font-size:22px;color:var(--yellow);min-width:280px}
+.infobar .d{flex:1;font-size:24px;color:var(--ink)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--line);padding-bottom:18px}
+.sechead h2{margin:0;font-size:36px;line-height:1;color:#fff}
+.sechead a{font-size:26px;text-decoration:none}
+.more4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.more4 .case{aspect-ratio:302/260}
+.more4 .spine{width:28px}.more4 .spine span{font-size:13px}
+.meta{display:flex;flex-direction:column;gap:6px}
+.meta .k{font-size:21px;color:var(--cyan)}
+.meta .n{font-size:17px;color:#fff}
+.meta p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.tape{display:flex;flex-direction:column;background:#151519;border:2px solid #2c2c36;text-decoration:none;color:#e8e8f0;box-shadow:6px 6px 0 #000;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.tape:hover{transform:translateY(-10px);color:#e8e8f0}
+.tape img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.stripes{display:flex;height:10px}.stripes i{flex:1}
+.tape .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.tape .k{font-size:21px;color:#a8a8b8}.tape .n{font-size:18px;color:#fff}.tape p{margin:0;font-size:14px;line-height:1.55;color:#c8c8d4}
+.about{display:flex;gap:64px;align-items:center}
+.about img{width:360px;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--ink);box-shadow:10px 10px 0 #02040c;flex:none}
+.about h2{margin:0;font-size:56px;line-height:1;color:#fff}
+.about p{margin:0;font-size:18px;line-height:1.7;max-width:640px}
+.tools{font-size:22px;color:var(--cyan)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:60px;padding-bottom:90px}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+.blink{animation:blink 1.2s steps(1) infinite}
+.links{display:flex;flex-wrap:wrap;gap:26px;font-size:28px}
+.links a{color:#fff;text-decoration:none}.links a:hover{color:var(--yellow)}
+
+@media (max-width:1100px){
+  .main4,.more4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .films{grid-template-columns:1fr 1fr}
+  .me{width:340px}.pick{width:300px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .nav{gap:18px;font-size:22px}
+  .brand{display:none}
+  .topbar .wrap{justify-content:flex-end}
+  .hero{height:auto;min-height:0;max-height:none;padding-bottom:28px}
+  .topbar{position:relative}
+  .stage{position:relative;left:auto;top:auto;transform:none;margin:28px auto 0;width:72vw;height:90vw}
+  .bigname{top:90px}
+  .arrow{top:calc(64px + 36vw);width:44px;height:44px}
+  .arrow.prev{left:8px}.arrow.next{right:8px}
+  .hint{display:none}
+  .me{margin-top:56px !important}
+  .me,.pick{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:24px 20px 0}
+  .pick{align-items:flex-start;text-align:left}
+  .me h1{font-size:40px}
+  .main4,.more4{gap:20px}
+  .films{grid-template-columns:1fr}
+  .infobar{flex-wrap:wrap;gap:10px}.infobar .t{min-width:0}
+  .sechead h2{font-size:26px}
+  .about{flex-direction:column;align-items:flex-start;gap:32px}
+  .about img{width:100%}
+  .about h2{font-size:40px}
+  footer{flex-direction:column;align-items:flex-start}
+  .links{font-size:24px;gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blink,.slot.sel .case{animation:none}
+  .world,.bigname,.stage img,.case,.tape{transition:none}
+}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">Frank Lin <small>3D generalist and content creator</small></a>
-    <nav aria-label="Main">
-      <a href="3d.html">3D &amp; Animation</a>
-      <a href="vfx.html">VFX</a>
-      <a href="lighting.html">Lighting</a>
-      <a href="film.html">Film &amp; Content</a>
-      <a href="index.html#about">About</a>
-    </nav>
+
+<section class="hero" aria-label="Characters">
+  <div class="world on" data-i="0" style="background:radial-gradient(circle at 50% 45%,#7b2bb5 0%,#3a0f6e 35%,#14062e 70%,#08031a 100%)"></div>
+  <div class="world" data-i="1" style="background:linear-gradient(180deg,#2a1450 0%,#c2457a 45%,#ff9a6b 70%,#3a1630 100%)"></div>
+  <div class="world" data-i="2" style="background:radial-gradient(ellipse at 50% 20%,#b8a648 0%,#6e6224 40%,#2b260c 80%,#141205 100%)"></div>
+  <div class="bigname px on" data-i="0" aria-hidden="true" style="--ink-c:rgba(255,140,240,.55);font-size:min(12vw,172px)">DEFENDER</div>
+  <div class="bigname px" data-i="1" aria-hidden="true" style="--ink-c:rgba(255,240,200,.6);font-size:min(21vw,300px)">ZARA</div>
+  <div class="bigname px" data-i="2" aria-hidden="true" style="--ink-c:rgba(255,245,160,.5);font-size:min(12vw,172px)">CREATURE</div>
+  <div class="scan" style="position:absolute;inset:0"></div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand px" href="index.html">FRANK LIN</a>
+      <nav class="nav vt" aria-label="Main">
+        <a href="#work">WORK</a>
+        <a href="#film">FILM</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="stage" id="stage" style="--accent:#ff7ae6">
+    <div class="ring"></div>
+    <img class="on" data-i="0" src="img/char_defender.jpg" alt="A Defender mech from Beyond TCG" width="700" height="866">
+    <img data-i="1" src="img/char_zara.jpg" alt="Zara, the lead of Girls Trip" width="540" height="668" loading="lazy">
+    <img data-i="2" src="img/char_creature.jpg" alt="The Backrooms creature" width="700" height="866" loading="lazy">
   </div>
-</header>
+  <button class="arrow prev" id="prev" aria-label="Previous character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arrow next" id="next" aria-label="Next character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="hint vt">← → TO SWITCH CHARACTERS</p>
 
-<main>
-  <section class="wrap home-hero">
-    <h1>Frank Lin</h1>
-    <p class="role-line">3D Generalist <span>·</span> Content Creator</p>
-    <p class="caption">Entertainment Technology Center, Carnegie Mellon University</p>
-  </section>
+  <div class="me">
+    <h1 class="px">FRANK LIN</h1>
+    <p class="role vt">3D ARTIST</p>
+    <p>I make characters and bring them to life. I also rig, animate and light.</p>
+  </div>
 
-  <section class="wrap demo-reel" aria-label="Demo reel">
-    <div class="media r-169"><video data-src="reel.mp4" poster="reel.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demo reel: APPOT, Beyond TCG, Girls Trip, TorchBearer, Fire Magic, Cosmos Echo, Kungfu Penguin, Omni and Nebula, with quick breakdowns"></video></div>
-    <p class="caption">Demo reel 2026 · 1 minute</p>
-  </section>
-
-  <section class="wrap area home-sec" aria-labelledby="h-3d">
-    <div class="sec-head">
-      <div><span class="label">Main work</span><h2 id="h-3d">3D &amp; Animation</h2></div>
-      <a class="all" href="3d.html">See all 3D work →</a>
+  <div class="pick">
+    <div class="tiles" role="group" aria-label="Choose a character">
+      <button class="tile on" data-i="0" aria-label="Defender, Beyond TCG" aria-pressed="true"><span class="p1 px">1P</span><img src="img/char_defender.jpg" alt=""></button>
+      <button class="tile" data-i="1" aria-label="Zara, Girls Trip" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_zara.jpg" alt=""></button>
+      <button class="tile" data-i="2" aria-label="Creature, Backrooms" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_creature.jpg" alt=""></button>
     </div>
-    <a class="card" href="appot.html">
-      <div class="media r-wide"><video data-src="vid/appot_card.mp4" poster="vid/appot_card.jpg" autoplay muted loop playsinline preload="metadata" aria-label="APPOT ending: confetti falls over Gilbert and the kids at the playground"></video></div>
-      <div class="cap"><p class="kind">270° stereo animated short</p><h3>APPOT: A Long Jog</h3><p class="meta">Blender · 2026 · solo project</p><p class="pos">3D Generalist</p><p class="tagline">Story, character modeling and rigging, animation, layout, lighting and rendering.</p></div>
-    </a>
-    <div class="home-row">
-      <a class="card" href="beyond-tcg.html">
-        <div class="media r-vert"><video data-src="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Alien vs Mech, a toon-shaded 3D fight"></video></div>
-        <div class="cap"><p class="kind">Digital card game</p><h3>Beyond TCG: Alien vs Mech</h3><p class="meta">Blender, Unity · 2026 · team project, in progress</p><p class="pos">3D Generalist</p><p class="tagline">Character design, modeling, rigging and animation for the cards.</p></div>
-      </a>
-      <a class="card" href="girls-trip.html">
-        <div class="media r-vert"><video data-src="vid/girls_trip.mp4" poster="vid/girls_trip.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Miniature 3D scene with a girl on a pink convertible"></video></div>
-        <div class="cap"><p class="kind">3D album cover recreation</p><h3>Girls Trip</h3><p class="meta">Blender · 2026 · solo project</p><p class="pos">3D Generalist</p><p class="tagline">Character and car modeling, look development, lighting and camera animation.</p></div>
-      </a>
-      <a class="card" href="backrooms.html">
-        <div class="media r-vert"><video data-src="vid/backrooms_card.mp4" poster="vid/backrooms_card.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Backrooms: a long-armed creature in a bowler hat runs through yellow office rooms, then its red face fills the frame"></video></div>
-        <div class="cap"><p class="kind">Short horror animation</p><h3>Backrooms</h3><p class="meta">Blender · 2026 · solo project</p><p class="pos">3D Generalist</p><p class="tagline">Character, rigging and shape key animation, procedural rooms, lighting and compositing.</p></div>
-      </a>
-    </div>
-  </section>
+    <span class="proj px" id="cProj">BEYOND TCG</span>
+    <span class="did vt" id="cDid">ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE</span>
+    <a class="btn" id="cLink" href="beyond-tcg.html">OPEN PROJECT</a>
+  </div>
+</section>
 
-  <section class="wrap area home-sec" aria-labelledby="h-film">
-    <div class="sec-head">
-      <div><span class="label">Also</span><h2 id="h-film">Film &amp; Content</h2></div>
-      <a class="all" href="film.html">See all films →</a>
-    </div>
-    <div class="home-film">
-      <a class="card" href="https://youtu.be/wJNYiil1GPg">
-        <div class="media r-film"><img src="img/film_exit.jpg" width="960" height="480" alt="Glitchy title card reading Exit to Infinity"></div>
-        <div class="cap"><h3>Exit to Infinity</h3><p class="meta">Short film · 2025</p><p class="pos">Producer, Lighting Designer, Assistant Editor</p><p class="tagline">On his way to work, a man accidentally hits someone, and then finds himself trapped in an endless tunnel.</p></div>
+<section id="work" style="border-top:4px solid var(--yellow)">
+  <div class="wrap" style="padding-top:130px;padding-bottom:120px;display:flex;flex-direction:column;gap:40px">
+    <h2 class="banner px" style="align-self:flex-start;margin:0">SELECT A PROJECT <small>1P</small></h2>
+    <div class="main4" id="shelf">
+      <a class="slot sel" href="beyond-tcg.html" data-t="BEYOND TCG" data-d="CARD GAME · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE">
+        <div class="case"><div class="cover"><img src="img/box_tcg.jpg" alt="Beyond TCG game box" width="604" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/alien_vs_mech.mp4"></video></div></div>
+        <span class="label">BEYOND TCG</span>
       </a>
-      <a class="card" href="https://vimeo.com/780322515">
-        <div class="media r-film"><img src="img/film_delusion.jpg" width="960" height="480" alt="Black and white 16mm still of three people asleep on a couch"></div>
-        <div class="cap"><h3>Delusion</h3><p class="meta">16mm Bolex, black and white · 2022</p><p class="pos">Writer, Director, Cinematographer, Editor</p><p class="tagline">A man can't let go of his parents. He dresses up as them and pretends they are still home.</p></div>
+      <a class="slot" href="girls-trip.html" data-t="GIRLS TRIP" data-d="3D ALBUM COVER · SOLO · 2026 · CHARACTER, CAR, LOOK DEV, LIGHTING">
+        <div class="case"><div class="spine"><b>GT</b><span>GIRLS TRIP</span></div><div class="cover"><img src="img/cover_gt.jpg" alt="Girls Trip cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/girls_trip.mp4"></video></div></div>
+        <span class="label">GIRLS TRIP</span>
       </a>
-      <a class="card" href="https://vimeo.com/778009740">
-        <div class="media r-film"><img src="img/film_coffee.jpg" width="960" height="480" alt="Black and white 16mm close-up of a hand beside a coffee maker"></div>
-        <div class="cap"><h3>Coffee</h3><p class="meta">16mm Bolex, black and white · 2022</p><p class="pos">Director, Cinematographer, Editor, Producer</p><p class="tagline">A sleepy student drinks coffee to stay awake before class, and still falls asleep.</p></div>
+      <a class="slot" href="backrooms.html" data-t="BACKROOMS" data-d="HORROR SHORT · SOLO · 2026 · CREATURE, RIG, ANIMATION, LIGHTING, COMP">
+        <div class="case"><div class="spine"><b>BK</b><span>BACKROOMS</span></div><div class="cover"><img src="img/cover_bk.jpg" alt="Backrooms cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/backrooms_card.mp4"></video></div></div>
+        <span class="label">BACKROOMS</span>
+      </a>
+      <a class="slot" href="appot.html" data-t="APPOT" data-d="270° STEREO SHORT · SOLO · 2026 · STORY, CHARACTERS, RIG, ANIMATION, LIGHTING">
+        <div class="case"><div class="spine"><b>AP</b><span>APPOT</span></div><div class="cover"><img src="img/cover_ap.jpg" alt="APPOT cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/appot_card.mp4"></video></div></div>
+        <span class="label">APPOT</span>
       </a>
     </div>
-  </section>
-
-  <section class="wrap about" id="about" aria-labelledby="about-title">
-    <div class="stack">
-      <img class="portrait" src="img/frank.jpg" width="800" height="1000" alt="Frank Lin in an olive bomber jacket on a yellow bridge in Pittsburgh">
+    <div class="infobar">
+      <span class="t px" id="sT">BEYOND TCG</span>
+      <span class="d vt" id="sD">CARD GAME · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE</span>
+      <a class="btn" id="sL" href="beyond-tcg.html">OPEN</a>
     </div>
-    <div class="stack">
-      <span class="label">About</span>
-      <h2 id="about-title">Hi, I'm Frank.</h2>
-      <p>I'm a student at the Entertainment Technology Center (ETC) at Carnegie Mellon University, where I also work part-time as a 3D generalist and as the ETC's Social Media Assistant. I model, rig, animate and edit, so I can take a project from the first sketch to the final post.</p>
-      <p>Before CMU, I studied Film and Media Arts at the University of Utah, ran Instagram for the Student Philanthropy and Engagement Center, and built CG models for planetarium software at Cosm, Evans &amp; Sutherland.</p>
-      <p class="caption">Tools: Blender, Maya, ZBrush, Substance, Unity, Unreal, Premiere Pro, After Effects</p>
-    </div>
-  </section>
-</main>
+  </div>
+</section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div><strong>Frank Lin</strong>3D generalist and content creator<br>Entertainment Technology Center, Carnegie Mellon University</div>
-    <div>chuhsial@andrew.cmu.edu<br><a href="https://www.artstation.com/linfrank3">ArtStation</a> · <a href="https://www.linkedin.com/in/chuhsianglin">LinkedIn</a></div>
+<section>
+  <div class="wrap" style="padding-bottom:120px;display:flex;flex-direction:column;gap:44px">
+    <div class="sechead"><h2 class="px">MORE 3D &amp; VFX</h2><a class="vt" href="3d.html">SEE ALL →</a></div>
+    <div class="more4">
+      <a class="slot" href="3d.html">
+        <div class="case"><div class="spine"><b>TB</b><span>TORCHBEARER</span></div><div class="cover"><img src="img/cover_tb.jpg" alt="The TorchBearer pigeon" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/tb_pigeon_fly.mp4"></video></div></div>
+        <div class="meta"><span class="k vt">CAVERN VR GAME · TEAM</span><span class="n px">TORCHBEARER</span><p>The pigeon (model, rig, animation), props, Shader Graph shaders and particle effects.</p></div>
+      </a>
+      <a class="slot" href="3d.html">
+        <div class="case"><div class="spine"><b>OM</b><span>OMNI</span></div><div class="cover"><img src="img/cover_om.jpg" alt="A MetaHuman face from Omni" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/omni_face.mp4"></video></div></div>
+        <div class="meta"><span class="k vt">UNREAL SHORT · TEAM</span><span class="n px">OMNI</span><p>MetaHuman characters, motion capture and animation for a 6-minute short.</p></div>
+      </a>
+      <a class="slot" href="vfx.html">
+        <div class="case"><div class="spine"><b>FM</b><span>FIRE MAGIC</span></div><div class="cover"><img src="img/cover_fx.jpg" alt="A fire spell effect" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/fx_spell.mp4"></video></div></div>
+        <div class="meta"><span class="k vt">REAL-TIME VFX · SOLO</span><span class="n px">FIRE MAGIC</span><p>A Niagara fire spell with a magic circle, swirling flames and a final burst.</p></div>
+      </a>
+      <a class="slot" href="vfx.html">
+        <div class="case"><div class="spine"><b>NB</b><span>NEBULA</span></div><div class="cover"><img src="img/cover_nb.jpg" alt="A volumetric nebula" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/nebula.mp4"></video></div></div>
+        <div class="meta"><span class="k vt">SPACE VISUAL · SOLO</span><span class="n px">NEBULA</span><p>A procedural volumetric nebula and a slow camera move through it.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap" style="padding-bottom:120px;display:flex;flex-direction:column;gap:44px">
+    <div class="sechead"><h2 class="px">FILM &amp; CONTENT</h2><a class="vt" href="film.html">SEE ALL FILMS →</a></div>
+    <div class="films">
+      <a class="tape" href="https://youtu.be/wJNYiil1GPg">
+        <img src="img/film_exit.jpg" alt="Glitchy title card reading Exit to Infinity" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">SHORT FILM · 2025</span><span class="n px">EXIT TO INFINITY</span><p>Producer, lighting designer, assistant editor.</p></div>
+      </a>
+      <a class="tape" href="https://vimeo.com/780322515">
+        <img src="img/film_delusion.jpg" alt="Black and white 16mm still of three people asleep on a couch" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">DELUSION</span><p>Writer, director, cinematographer, editor.</p></div>
+      </a>
+      <a class="tape" href="https://vimeo.com/778009740">
+        <img src="img/film_coffee.jpg" alt="Black and white 16mm close-up of a hand beside a coffee maker" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">COFFEE</span><p>Director, cinematographer, editor, producer.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about" style="padding-bottom:100px">
+    <img src="img/frank.jpg" alt="Frank Lin in an olive bomber jacket on a yellow bridge in Pittsburgh" width="800" height="1000" loading="lazy">
+    <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+      <h2 class="px">HI, I'M FRANK.</h2>
+      <p>I'm a 3D artist at the Entertainment Technology Center at Carnegie Mellon University. I make characters for games, animated shorts and immersive spaces, and I also rig, animate and light them, so I work well with every department.</p>
+      <p>Before CMU, I studied Film and Media Arts at the University of Utah. Film is still where my love of storytelling comes from.</p>
+      <span class="tools vt">BLENDER · MAYA · ZBRUSH · SUBSTANCE · UNITY · UNREAL</span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" id="contact">
+  <span class="px blink" style="font-size:28px;color:var(--yellow)">CONTINUE?</span>
+  <div class="links vt">
+    <a href="mailto:chuhsial@andrew.cmu.edu">EMAIL</a>
+    <a href="https://www.linkedin.com/in/chuhsianglin">LINKEDIN</a>
+    <a href="https://www.artstation.com/linfrank3">ARTSTATION</a>
   </div>
 </footer>
+
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function start(v) {
-    if (v.dataset.loaded) return; v.dataset.loaded = '1';
-    var url = v.getAttribute('data-src');
-    function direct() { v.src = url; if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } }
-    if (!window.fetch || location.protocol === 'file:') { direct(); return; }
-    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      v.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
-      if (reduce) { v.controls = true; return; }
-      var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
-    }).catch(direct);
+  var chars = [
+    { proj: 'BEYOND TCG', did: 'ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE', link: 'beyond-tcg.html', accent: '#ff7ae6' },
+    { proj: 'GIRLS TRIP', did: 'MODEL, LOOK DEV, LIGHT, CAMERA', link: 'girls-trip.html', accent: '#fff0a8' },
+    { proj: 'BACKROOMS', did: 'MODEL, RIG, ANIMATE, LIGHT', link: 'backrooms.html', accent: '#fff27a' }
+  ];
+  var cur = 0;
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function show(i) {
+    cur = (i + chars.length) % chars.length;
+    all('.world,.bigname,.stage img').forEach(function (el) { el.classList.toggle('on', +el.dataset.i === cur); });
+    all('.tile').forEach(function (el) { var on = +el.dataset.i === cur; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); });
+    var c = chars[cur];
+    document.getElementById('cProj').textContent = c.proj;
+    document.getElementById('cDid').textContent = c.did;
+    document.getElementById('cLink').href = c.link;
+    document.getElementById('stage').style.setProperty('--accent', c.accent);
   }
-  var vids = document.querySelectorAll('video[data-src]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { start(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px' });
-    vids.forEach(function (v) { io.observe(v); });
-  } else { vids.forEach(start); }
-})();
-</script>
-<script id="lb-js">
-(function () {
-  var box = document.createElement('div');
-  box.className = 'lb'; box.hidden = true;
-  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">×</button><div class="lb-scroll"><img alt=""></div><p class="lb-tip">Swipe to see more · tap outside to close</p>';
-  document.body.appendChild(box);
-  var big = box.querySelector('img'), scroll = box.querySelector('.lb-scroll'), tip = box.querySelector('.lb-tip');
-  function close() { box.hidden = true; document.documentElement.style.overflow = ''; }
-  box.addEventListener('click', function (e) { if (e.target === box || e.target === scroll || e.target.classList.contains('lb-x')) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.querySelectorAll('main img').forEach(function (im) {
-    if (im.closest('a') || im.closest('.compare-frame')) return;
-    im.classList.add('zoomable');
-    im.addEventListener('click', function () {
-      big.src = im.currentSrc || im.src; big.alt = im.alt;
-      var wide = im.naturalWidth / Math.max(1, im.naturalHeight) > 1.7 && window.innerWidth < 760;
-      box.classList.toggle('wide', wide); tip.hidden = !wide;
-      box.hidden = false; document.documentElement.style.overflow = 'hidden'; scroll.scrollLeft = 0;
-    });
+  document.getElementById('prev').onclick = function () { show(cur - 1); };
+  document.getElementById('next').onclick = function () { show(cur + 1); };
+  all('.tile').forEach(function (el) { el.onclick = function () { show(+el.dataset.i); }; });
+  document.addEventListener('keydown', function (e) {
+    var hero = document.querySelector('.hero').getBoundingClientRect();
+    if (hero.bottom < 100) return;
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
   });
+
+  function play(slot) {
+    var v = slot.querySelector('video');
+    if (!v || reduce) return;
+    if (!v.src) v.src = v.dataset.src;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    slot.classList.add('playing');
+  }
+  function stop(slot) {
+    var v = slot.querySelector('video');
+    if (v && v.src) v.pause();
+    slot.classList.remove('playing');
+  }
+  var shelf = all('#shelf .slot');
+  function select(slot) {
+    shelf.forEach(function (s) { if (s !== slot) { s.classList.remove('sel'); stop(s); } });
+    slot.classList.add('sel');
+    play(slot);
+    document.getElementById('sT').textContent = slot.dataset.t;
+    document.getElementById('sD').textContent = slot.dataset.d;
+    document.getElementById('sL').href = slot.getAttribute('href');
+  }
+  shelf.forEach(function (s) {
+    s.addEventListener('mouseenter', function () { select(s); });
+    s.addEventListener('focus', function () { select(s); });
+  });
+  all('.more4 .slot').forEach(function (s) {
+    s.addEventListener('mouseenter', function () { play(s); });
+    s.addEventListener('mouseleave', function () { stop(s); });
+    s.addEventListener('focus', function () { play(s); });
+    s.addEventListener('blur', function () { stop(s); });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var s = document.querySelector('#shelf .slot.sel'); if (!s) return; if (e.isIntersecting) play(s); else stop(s); });
+    }, { threshold: 0.3 }).observe(document.getElementById('shelf'));
+  }
 })();
 </script>
 </body>
