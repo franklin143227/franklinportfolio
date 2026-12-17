@@ -70,4 +70,16 @@
       each('video', function (v) { if (on) v.pause(); }, card);
     });
   });
+
+  /* 3D collection filter */
+  each('.invtabs', function (bar) {
+    var inv = document.getElementById('inv'); if (!inv) return;
+    each('button', function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.f;
+        each('button', function (o) { o.setAttribute('aria-pressed', o === b); }, bar);
+        each('.item', function (it) { it.hidden = f !== 'ALL' && it.dataset.t !== f; }, inv);
+      });
+    }, bar);
+  });
 })();
