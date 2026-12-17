@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frank Lin · 3D Artist</title>
-<meta name="claude:search" content="A game-style 3D artist portfolio home page. Switch between three characters, each in its own colored world, then pick projects shown as PS1 game cases that float and play video on hover. Films appear as letterboxed cutscenes with subtitles.">
 <meta name="description" content="Frank Lin, 3D artist at the Entertainment Technology Center, Carnegie Mellon University. Characters, animation, rigging and lighting for games and film.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,16 +97,6 @@ img,video{display:block;max-width:100%;height:auto}
 .stripes{display:flex;height:10px}.stripes i{flex:1}
 .tape .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
 .tape .k{font-size:21px;color:#a8a8b8}.tape .n{font-size:18px;color:#fff}.tape p{margin:0;font-size:14px;line-height:1.55;color:#c8c8d4}
-.slot .sum{margin:-6px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
-.cut{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:var(--ink)}
-.cut:hover{color:var(--ink)}
-.cut .frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border:2px solid #1c1c24;box-shadow:6px 6px 0 #000}
-.cut .frame img{position:absolute;left:0;top:13%;width:100%;height:74%;object-fit:cover;transition:transform .6s ease}
-.cut:hover .frame img{transform:scale(1.05)}
-.cut .tag{position:absolute;left:12px;top:2%;font-size:18px;color:#8a8a99}
-.cut .sub{position:absolute;left:8%;right:8%;bottom:16%;text-align:center;font-size:13px;line-height:1.4;color:#fff3c4;text-shadow:0 2px 3px #000,0 0 2px #000}
-.cut .skip{position:absolute;right:10px;bottom:1.5%;font-size:18px;color:#fff;opacity:.55;padding:0 6px}
-.cut:hover .skip{opacity:1;background:var(--yellow);color:#0a1030;animation:blink 1s steps(1) infinite}
 .about{display:flex;gap:64px;align-items:center}
 .about img{width:360px;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--ink);box-shadow:10px 10px 0 #02040c;flex:none}
 .about h2{margin:0;font-size:56px;line-height:1;color:#fff}
@@ -126,7 +115,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
-  .nav{gap:12px;font-size:19px}
+  .nav{gap:18px;font-size:22px}
   .brand{display:none}
   .topbar .wrap{justify-content:flex-end}
   .hero{height:auto;min-height:0;max-height:none;padding-bottom:28px}
@@ -173,10 +162,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
       <a class="brand px" href="index.html">FRANK LIN</a>
       <nav class="nav vt" aria-label="Main">
         <a href="#work">WORK</a>
-        <a href="lighting.html">LIGHTING</a>
-        <a href="vfx.html">VFX</a>
         <a href="#film">FILM</a>
         <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
       </nav>
     </div>
   </header>
@@ -216,22 +204,18 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
       <a class="slot sel" href="beyond-tcg.html" data-t="BEYOND TCG" data-d="CARD GAME · TEAM · 2026 · 45 CHARACTERS: MODEL, TEXTURE, RIG, ANIMATE">
         <div class="case"><div class="cover"><img src="img/box_tcg.jpg" alt="Beyond TCG game box" width="604" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/alien_vs_mech.mp4"></video></div></div>
         <span class="label">BEYOND TCG</span>
-        <p class="sum">A card game played with real cards on a touch table. I modeled, rigged and animated all 45 characters.</p>
       </a>
       <a class="slot" href="girls-trip.html" data-t="GIRLS TRIP" data-d="3D ALBUM COVER · SOLO · 2026 · CHARACTER, CAR, LOOK DEV, LIGHTING">
         <div class="case"><div class="spine"><b>GT</b><span>GIRLS TRIP</span></div><div class="cover"><img src="img/cover_gt.jpg" alt="Girls Trip cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/girls_trip.mp4"></video></div></div>
         <span class="label">GIRLS TRIP</span>
-        <p class="sum">A miniature 3D recreation of an album cover, from the character and car to the final lighting.</p>
       </a>
       <a class="slot" href="backrooms.html" data-t="BACKROOMS" data-d="HORROR SHORT · SOLO · 2026 · CREATURE, RIG, ANIMATION, LIGHTING, COMP">
         <div class="case"><div class="spine"><b>BK</b><span>BACKROOMS</span></div><div class="cover"><img src="img/cover_bk.jpg" alt="Backrooms cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/backrooms_card.mp4"></video></div></div>
         <span class="label">BACKROOMS</span>
-        <p class="sum">A solo horror short. A long-armed creature runs through endless yellow office rooms.</p>
       </a>
       <a class="slot" href="appot.html" data-t="APPOT" data-d="270° STEREO SHORT · SOLO · 2026 · STORY, CHARACTERS, RIG, ANIMATION, LIGHTING">
         <div class="case"><div class="spine"><b>AP</b><span>APPOT</span></div><div class="cover"><img src="img/cover_ap.jpg" alt="APPOT cover" width="532" height="672" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/appot_card.mp4"></video></div></div>
         <span class="label">APPOT</span>
-        <p class="sum">A 270° stereo animated short made for the CAVERN, an immersive room at CMU.</p>
       </a>
     </div>
     <div class="infobar">
@@ -270,32 +254,20 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="wrap" style="padding-bottom:120px;display:flex;flex-direction:column;gap:44px">
     <div class="sechead"><h2 class="px">FILM &amp; CONTENT</h2><a class="vt" href="film.html">SEE ALL FILMS →</a></div>
     <div class="films">
-      <a class="cut" href="https://youtu.be/wJNYiil1GPg">
-        <div class="frame">
-          <img src="img/film_exit.jpg" alt="Glitchy title card reading Exit to Infinity" width="960" height="480" loading="lazy">
-          <span class="tag vt">CUTSCENE 01</span>
-          <span class="sub">On his way to work, a man hits someone, then gets trapped in an endless tunnel.</span>
-          <span class="skip vt">ENTER ▸</span>
-        </div>
-        <div class="meta"><span class="k vt">SHORT FILM · 2025</span><span class="n px">EXIT TO INFINITY</span><p>Producer, lighting designer, assistant editor.</p></div>
+      <a class="tape" href="https://youtu.be/wJNYiil1GPg">
+        <img src="img/film_exit.jpg" alt="Glitchy title card reading Exit to Infinity" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">SHORT FILM · 2025</span><span class="n px">EXIT TO INFINITY</span><p>Producer, lighting designer, assistant editor.</p></div>
       </a>
-      <a class="cut" href="https://vimeo.com/780322515">
-        <div class="frame">
-          <img src="img/film_delusion.jpg" alt="Black and white 16mm still of three people asleep on a couch" width="960" height="480" loading="lazy">
-          <span class="tag vt">CUTSCENE 02</span>
-          <span class="sub">A man can't let go of his parents, so he dresses up as them.</span>
-          <span class="skip vt">ENTER ▸</span>
-        </div>
-        <div class="meta"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">DELUSION</span><p>Writer, director, cinematographer, editor.</p></div>
+      <a class="tape" href="https://vimeo.com/780322515">
+        <img src="img/film_delusion.jpg" alt="Black and white 16mm still of three people asleep on a couch" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">DELUSION</span><p>Writer, director, cinematographer, editor.</p></div>
       </a>
-      <a class="cut" href="https://vimeo.com/778009740">
-        <div class="frame">
-          <img src="img/film_coffee.jpg" alt="Black and white 16mm close-up of a hand beside a coffee maker" width="960" height="480" loading="lazy">
-          <span class="tag vt">CUTSCENE 03</span>
-          <span class="sub">A sleepy student drinks coffee before class, and still falls asleep.</span>
-          <span class="skip vt">ENTER ▸</span>
-        </div>
-        <div class="meta"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">COFFEE</span><p>Director, cinematographer, editor, producer.</p></div>
+      <a class="tape" href="https://vimeo.com/778009740">
+        <img src="img/film_coffee.jpg" alt="Black and white 16mm close-up of a hand beside a coffee maker" width="960" height="480" loading="lazy">
+        <div class="stripes"><i style="background:#e23b3b"></i><i style="background:#ffd23f"></i><i style="background:#2a6fe0"></i></div>
+        <div class="body"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">COFFEE</span><p>Director, cinematographer, editor, producer.</p></div>
       </a>
     </div>
   </div>
@@ -316,7 +288,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 <footer class="wrap" id="contact">
   <span class="px blink" style="font-size:28px;color:var(--yellow)">CONTINUE?</span>
   <div class="links vt">
-    <a href="mailto:chuhsial@andrew.cmu.edu">EMAIL</a>
+    <a href="mailto:franklinlin2479@gmail.com">EMAIL</a>
     <a href="https://www.linkedin.com/in/chuhsianglin">LINKEDIN</a>
     <a href="https://www.artstation.com/linfrank3">ARTSTATION</a>
   </div>

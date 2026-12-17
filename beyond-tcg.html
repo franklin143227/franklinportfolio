@@ -2,132 +2,433 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Beyond TCG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond TCG · Frank Lin</title>
+<meta name="claude:search" content="Portfolio project page for Beyond TCG, a card game where real cards come to life on a touch screen table. Styled like a PS1 game, with a character select grid of 45 fighters in three factions, process images, videos and game-style credits. A dark pixel-font page with yellow and cyan accents.">
+<meta name="description" content="Beyond TCG, a card game where real cards come to life on The Board. Frank Lin designed, modeled, textured, rigged and animated all 45 characters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="site.css">
-<style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a1c;--ink:#dbe8ff;--soft:#b4c3e0;--mute:#9fb3d9;--line:#2a4680;--yellow:#ffd23f;--cyan:#7fe3ff;--orange:#ff9a3c;--red:#e23b3b;--panel:#0a1534;--rea:#ff5b7a;--def:#7fe3ff;--rep:#9cf06a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yellow);color:#0a1030}
+a{color:var(--cyan)}a:hover{color:var(--yellow)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+img,video{display:block;max-width:100%;height:auto}
+.px{font-family:Silkscreen,monospace;font-weight:700}
+.vt{font-family:VT323,monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:0 64px}
+.scan{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px);pointer-events:none}
+section{position:relative}
+.sec{padding-top:120px}
+p{margin:0}
+
+/* top */
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px;position:relative;z-index:3}
+.brand{font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:30px;font-size:26px}
+.nav a{color:#fff;text-decoration:none}.nav a:hover{color:var(--yellow)}
+
+/* hero */
+.hero{overflow:hidden;background:radial-gradient(circle at 72% 46%,#7b2bb5 0%,#3a0f6e 30%,#14062e 62%,var(--bg) 100%);border-bottom:4px solid var(--yellow)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding-top:72px;padding-bottom:96px;position:relative;z-index:2}
+.crumb{display:flex;gap:14px;align-items:center;font-size:22px;color:#fff}
+.crumb a{color:#fff;text-decoration:none}.crumb a:hover{color:var(--yellow)}
+.crumb b{font-family:Silkscreen,monospace;font-size:12px;color:#fff;background:#c02626;padding:2px 7px;font-weight:400}
+.hero h1{margin:22px 0 0;font-size:clamp(52px,7.4vw,112px);line-height:.92;color:#fff;text-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.hero .sub{margin-top:14px;font-size:34px;line-height:1;color:var(--yellow)}
+.hero .lede{margin-top:28px;font-size:18px;line-height:1.65;max-width:560px;color:rgba(255,255,255,.88)}
+.spec{margin:36px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;max-width:560px;padding:20px 24px;background:rgba(6,10,28,.6);border:2px solid var(--line)}
+.spec dt{font-family:Silkscreen,monospace;font-size:13px;color:var(--cyan);padding-top:3px}
+.spec dd{margin:0;font-family:VT323,monospace;font-size:23px;line-height:1.3;color:#fff}
+.box{justify-self:center;width:min(100%,440px);position:relative}
+.box img{width:100%;border:2px solid var(--mute);border-radius:6px;box-shadow:0 36px 30px rgba(0,0,0,.55),8px 8px 0 #02040c;animation:float 3s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.box .shadow{position:absolute;left:12%;right:12%;bottom:-44px;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%)}
+
+/* heads */
+.banner{display:inline-flex;align-items:center;gap:12px;margin:0;padding:10px 40px 10px 16px;background:var(--yellow);color:#0a1030;font-size:22px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.banner small{font-size:13px;background:var(--red);color:#fff;padding:2px 7px}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:2px solid var(--line);padding-bottom:18px}
+.sechead h2{margin:0;font-size:36px;line-height:1;color:#fff}
+.sechead span{font-size:24px;color:var(--mute)}
+.intro{margin-top:24px;font-size:17px;line-height:1.7;max-width:720px;color:var(--soft)}
+
+/* character select */
+.select{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:48px;margin-top:36px;align-items:start}
+.view{position:relative;background:var(--panel);border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;padding:12px}
+.view .pic{position:relative;aspect-ratio:5/7;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--fc) 35%,transparent),transparent 70%),#070c22;overflow:hidden}
+.view .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 8px 12px}
+.view .nm{font-size:26px;color:#fff;line-height:1}
+.view .no{font-size:24px;color:var(--mute)}
+.view .fac{display:inline-block;font-family:Silkscreen,monospace;font-size:12px;color:#0a1030;background:var(--fc);padding:3px 8px}
+.view .did{padding:0 8px 6px;font-size:22px;line-height:1.5;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{font-family:Silkscreen,monospace;font-size:14px;padding:9px 14px;background:transparent;color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.tab:hover{border-color:var(--mute)}
+.tab[aria-pressed="true"]{background:var(--tc,var(--yellow));border-color:var(--tc,var(--yellow));color:#0a1030}
+.roster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:20px}
+.slotc{position:relative;aspect-ratio:1;padding:0;cursor:pointer;background:#070c22;border:2px solid color-mix(in srgb,var(--fc) 40%,transparent);overflow:hidden}
+.slotc img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.slotc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--fc)}
+.slotc:hover{border-color:var(--fc)}
+.slotc.on{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+.slotc.on:before{content:"1P";position:absolute;left:3px;top:3px;z-index:2;font-family:Silkscreen,monospace;font-size:10px;background:#c02626;color:#fff;padding:1px 4px}
+.slotc[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font-size:21px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:8px;background:var(--c)}
+
+/* kits */
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.kit{border:2px solid var(--line);background:var(--panel);padding:16px 16px 22px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--fc)}
+.kit .k{font-size:22px;color:var(--fc)}
+.kit .n{font-size:20px;color:#fff}
+.kit p{font-size:14px;line-height:1.55;color:var(--soft)}
+.kit img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;background:#3b3b3b}
+.lineup{margin:32px 0 0;border:2px solid var(--line);background:#000}
+.lineup video{width:100%;aspect-ratio:1440/570;object-fit:cover}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.flow figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.flow img{aspect-ratio:1;object-fit:cover;border:2px solid var(--line)}
+.flow figcaption{font-size:21px;color:var(--cyan)}
+
+/* board */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin-top:40px;align-items:start}
+.vert{aspect-ratio:9/16;background:#000;border:2px solid var(--line);overflow:hidden}
+.vert video,.vert img{width:100%;height:100%;object-fit:cover}
+.cap{margin-top:10px;font-size:20px;color:var(--mute)}
+.realcard{width:100%;border-radius:10px;box-shadow:8px 8px 0 #02040c}
+.photos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2.25fr);gap:32px;margin-top:32px;align-items:start}
+.photos figure{margin:0}.photos img{border:2px solid var(--line)}
+.steps{display:flex;flex-direction:column;gap:22px}
+.steps li{display:flex;gap:16px;align-items:flex-start}
+.steps ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
+.steps .num{flex:none;width:38px;height:38px;display:grid;place-items:center;background:var(--yellow);color:#0a1030;font-family:Silkscreen,monospace;font-size:16px}
+.steps p{font-size:16px;line-height:1.65;color:var(--soft)}
+.steps p b{color:#fff;font-weight:600}
+
+/* art */
+.art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.art figure{margin:0}
+.art img{aspect-ratio:1;object-fit:cover;border:4px solid var(--ink);box-shadow:10px 10px 0 #02040c}
+.art figcaption{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+.art .n{font-size:18px;color:#fff}.art .d{font-size:21px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.shots figure{margin:0}
+
+/* credits */
+.credits{margin-top:40px;padding:72px 40px;background:#000;border:2px solid var(--line);text-align:center;display:flex;flex-direction:column;gap:46px}
+.credits h3{margin:0 0 16px;font-size:16px;color:var(--yellow)}
+.credits .who{font-size:30px;color:#fff;margin-bottom:12px}
+.credits ul{margin:0;padding:0;list-style:none;font-family:VT323,monospace;font-size:24px;line-height:1.35;color:var(--soft)}
+.credits .end{font-size:20px;color:var(--cyan)}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px;background:var(--panel);border:2px solid var(--line);text-decoration:none;color:#fff;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.next:hover{transform:translateY(-6px);color:#fff;border-color:var(--yellow)}
+.next .k{font-size:22px;color:var(--mute)}.next .n{font-size:28px}
+.next .go{font-family:Silkscreen,monospace;font-size:14px;color:#0a1030;background:var(--yellow);padding:10px 16px;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:60px;padding-bottom:90px}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+.blink{animation:blink 1.2s steps(1) infinite}
+.links{display:flex;flex-wrap:wrap;gap:26px;font-size:28px}
+.links a{color:#fff;text-decoration:none}.links a:hover{color:var(--yellow)}
+
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(2,4,12,.92);display:grid;place-items:center;padding:32px}
+.lb[hidden]{display:none}
+.lb img{max-height:90vh;width:auto;border:2px solid var(--line)}
+.lb button{position:absolute;top:18px;right:22px;font-family:Silkscreen,monospace;font-size:14px;background:var(--yellow);color:#0a1030;border:0;padding:8px 12px;cursor:pointer}
+
+@media (max-width:1100px){
+  .hero-in{grid-template-columns:1fr;gap:56px}
+  .select{grid-template-columns:1fr}
+  .view{flex-direction:row}.view .pic{width:46%;flex:none}
+  .view .info{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+  .roster{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .board{grid-template-columns:1fr 1fr}.board .steps{grid-column:1/-1}
+  .shots,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .sec{padding-top:88px}
+  .brand{display:none}.topbar .wrap{justify-content:flex-end}
+  .nav{gap:18px;font-size:22px}
+  .hero-in{padding-top:40px;padding-bottom:72px}
+  .hero .sub{font-size:28px}
+  .spec{grid-template-columns:1fr;gap:2px}.spec dd{margin-bottom:10px;font-size:21px}
+  .sechead{flex-direction:column;align-items:flex-start;gap:8px}
+  .sechead h2{font-size:26px}
+  .banner{font-size:18px}
+  .view{flex-direction:column}.view .pic{width:auto}
+  .roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .kits,.art{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr 1fr;gap:16px}
+  .photos{grid-template-columns:1fr;gap:20px}
+  .shots{gap:12px}
+  .credits{padding:48px 20px}
+  .next{flex-direction:column;align-items:flex-start}
+  footer{flex-direction:column;align-items:flex-start}
+  .links{font-size:24px;gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blink,.box img{animation:none}
+  .next{transition:none}
+}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">Frank Lin <small>3D generalist and content creator</small></a>
-    <nav aria-label="Main">
-      <a href="3d.html" aria-current="page">3D &amp; Animation</a>
-      <a href="vfx.html">VFX</a>
-      <a href="lighting.html">Lighting</a>
-      <a href="film.html">Film &amp; Content</a>
-      <a href="index.html#about">About</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <section class="wrap page-head">
-    <span class="label">Digital card game · team project, in progress</span>
-    <h1>Beyond TCG: Alien vs Mech</h1>
-    <p class="lede">A trading card game where physical cards come to life on a digital screen.</p>
-  </section>
-  <section class="wrap area" style="padding-top:44px">
-    <div class="tcg-duo big">
-      <div class="media r-vert"><video data-src="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Alien vs Mech: the blue mech with a yellow flame aura faces the purple alien, with manga speed lines"></video></div>
-      <div class="media r-vert"><video data-src="vid/tcg_board.mp4" poster="vid/tcg_board.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A player places a physical card on The Board and the character appears on the digital battlefield"></video></div>
-    </div>
-    <p class="caption" style="margin-top:10px">Left: a battle animation I made. Right: placing a card on The Board brings the character onto the screen.</p>
 
-    <div class="proj-cols">
-      <div class="proj-text">
-        <h2>The game</h2>
-        <p>Beyond TCG is an experimental card game that brings physical cards onto a digital screen. Cards have conductive glyphs on the back. When a player places one on our console, The Board, it recognizes the card, renders it on the screen, tracks the game and plays the visuals. Instead of imagining a spell destroying enemy units, players watch it happen.</p>
-        <p>The project also pushes The Board itself. Games on it were built for small game pieces, so we are testing how those pieces can become flat cards that you can shuffle, stack into a deck and keep in a binder. We have tried many card and glyph materials to make physical cards work with the digital system.</p>
-        <h2>My role</h2>
-        <p>I'm the 3D character artist and animator. I help design the characters, then model, rig and animate them, so each card turns into a living character on the board. The first set is mechs vs aliens.</p>
-      </div>
-      <dl class="spec-list">
-        <dt>Project</dt><dd>ETC semester project, Fall 2026</dd>
-        <dt>Platform</dt><dd>The Board, a table-sized touch screen that reads physical cards</dd>
-        <dt>My role</dt><dd>Character design, modeling, rigging, animation</dd>
-        <dt>Status</dt><dd>In progress, more characters coming</dd>
+<section class="hero">
+  <div class="scan"></div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand px" href="index.html">FRANK LIN</a>
+      <nav class="nav vt" aria-label="Main">
+        <a href="index.html#work">WORK</a>
+        <a href="index.html#film">FILM</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap hero-in">
+    <div>
+      <div class="crumb vt"><a href="index.html#work">← SELECT A PROJECT</a><b>STAGE 01</b></div>
+      <h1 class="px">BEYOND TCG</h1>
+      <p class="sub vt">ALIEN VS MECH</p>
+      <p class="lede">A card game where real cards come to life. Put a card on The Board, and its character jumps onto the screen and fights. I made all 45 characters.</p>
+      <dl class="spec">
+        <dt>PROJECT</dt><dd>ETC semester project, Fall 2026, team</dd>
+        <dt>PLATFORM</dt><dd>The Board, a table-size touch screen that reads real cards</dd>
+        <dt>MY ROLE</dt><dd>Character design, model, texture, UV, rig, animate, light, card art</dd>
+        <dt>TOOLS</dt><dd>Blender, Photoshop</dd>
       </dl>
     </div>
-
-    <h2 style="margin-top:72px;margin-bottom:22px">Characters</h2>
-    <div class="chars">
-      <figure><div class="media char"><img src="img/tcg_mech.jpg" width="724" height="900" alt="Blue mech character model with gray shoulder armor and red accents" loading="lazy"></div><figcaption><h3>Mech</h3><p class="meta">Hard-surface robot for the mech team</p></figcaption></figure>
-      <figure><div class="media char"><img src="img/tcg_alien.jpg" width="764" height="878" alt="Alien character with two yellow heads in a glass dome and large rock fists" loading="lazy"></div><figcaption><h3>Alien</h3><p class="meta">Two heads in a glass dome, rock fists</p></figcaption></figure>
-      <figure><div class="media char dark"><video data-src="vid/tcg_saturn.mp4" poster="vid/tcg_saturn.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Saturn Alien: green armor with a spinning ringed planet and gold brush-stroke rings moving around it"></video></div><figcaption><h3>Saturn Alien</h3><p class="meta">Animated rings and hand-painted effects, work in progress</p></figcaption></figure>
+    <div class="box">
+      <img src="img/box_tcg.jpg" alt="Beyond TCG game box with the blue mech punching the purple alien" width="604" height="672">
+      <div class="shadow"></div>
     </div>
+  </div>
+</section>
 
-    <h2 style="margin-top:72px;margin-bottom:10px">Card art</h2>
-    <p class="lede" style="margin-bottom:22px">I light, render and composite the card art for each character in Blender.</p>
-    <div class="two-up" style="margin-top:0">
-      <figure><div class="media" style="aspect-ratio:1/1"><img src="img/tcg_alien_poster.jpg" width="1200" height="1200" alt="Alien card art: a dark alien glowing purple and pink in front of a red planet" loading="lazy"></div><figcaption><h3>Alien</h3><p class="meta">Neon glow, outlines and a red planet</p></figcaption></figure>
-      <figure><div class="media" style="aspect-ratio:1/1"><img src="img/tcg_mech_poster.jpg" width="1200" height="1200" alt="Mech card art: a blue mech flying past Earth in space" loading="lazy"></div><figcaption><h3>Mech</h3><p class="meta">Cool space light against the Earth</p></figcaption></figure>
-    </div>
-    <p class="caption" style="margin-top:12px">See the clay, materials and light rig on the <a href="lighting.html">Lighting page</a>.</p>
+<main>
+<section class="wrap sec" id="select" aria-labelledby="selH">
+  <h2 class="banner px" id="selH">CHARACTER SELECT <small>45</small></h2>
+  <p class="intro">45 characters in three factions, 15 each. I modeled, textured, rigged and animated every one of them, then lit and rendered its card art. Pick one.</p>
 
-    <h2 style="margin-top:72px;margin-bottom:10px">Alien vs Mech, step by step</h2>
-    <p class="lede" style="margin-bottom:22px">From a gray blockout of the shot to the final manga-style frame.</p>
-    <div class="steps4">
-      <figure><div class="media r-vert"><video data-src="vid/tcg_step1.mp4" poster="vid/tcg_step1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gray blockout of the mech punching the alien"></video></div><figcaption class="meta">1. Blockout and animation</figcaption></figure>
-      <figure><div class="media r-vert"><video data-src="vid/tcg_step2.mp4" poster="vid/tcg_step2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lit render with smoke and a yellow flame on the mech's fist"></video></div><figcaption class="meta">2. Materials, smoke and fire</figcaption></figure>
-      <figure><div class="media r-vert"><video data-src="vid/tcg_step3.mp4" poster="vid/tcg_step3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Moody purple lighting pass of the fight"></video></div><figcaption class="meta">3. Lighting and mood</figcaption></figure>
-      <figure><div class="media r-vert"><video data-src="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Final manga-style frame with outlines, speed lines and katakana"></video></div><figcaption class="meta">4. Final manga style</figcaption></figure>
+  <div class="select">
+    <div class="view" id="view" style="--fc:var(--def)">
+      <div class="pic" id="vPic"></div>
+      <div class="info">
+        <div class="bar"><span class="nm px" id="vName">DEFENDER 09</span><span class="no vt" id="vNo">24/45</span></div>
+        <div class="did vt"><span class="fac" id="vFac">DEFENDERS</span><br><span id="vDid">MODEL · TEXTURE · RIG · ANIMATE</span></div>
+      </div>
     </div>
-  </section>
-  <section class="wrap area">
-    <p class="next">More work: <a href="3d.html">3D &amp; Animation</a>, <a href="vfx.html">VFX</a>, <a href="lighting.html">Lighting</a>, <a href="film.html">Film &amp; Content</a></p>
-  </section>
+    <div>
+      <div class="tabs" role="group" aria-label="Filter by faction">
+        <button class="tab" data-f="all" aria-pressed="true">ALL 45</button>
+        <button class="tab" data-f="rea" aria-pressed="false" style="--tc:var(--rea)">REAPERS</button>
+        <button class="tab" data-f="def" aria-pressed="false" style="--tc:var(--def)">DEFENDERS</button>
+        <button class="tab" data-f="rep" aria-pressed="false" style="--tc:var(--rep)">REPLICATORS</button>
+      </div>
+      <div class="roster" id="roster" role="group" aria-label="Characters"></div>
+      <div class="legend vt">
+        <span><i style="--c:var(--rea)"></i>REAPERS: GHOSTS AND MONSTERS</span>
+        <span><i style="--c:var(--def)"></i>DEFENDERS: MECHS</span>
+        <span><i style="--c:var(--rep)"></i>REPLICATORS: CRYSTAL ALIENS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="kitH">
+  <div class="sechead"><h2 class="px" id="kitH">3 KITS, 45 CHARACTERS</h2><span class="vt">HOW I MADE THEM FAST</span></div>
+  <p class="intro">Making 45 characters one by one would not fit in one semester. So I built one kit of modular parts for each faction. Every character starts from its kit, then gets its own shapes, colors and details, so the set was fast to make and every fighter still looks different.</p>
+  <div class="kits">
+    <div class="kit" style="--fc:var(--rea)"><img class="zoom" src="img/btcg/kit_rea.jpg" alt="Reaper kit: clay parts like a witch hat, a chain ring, a hood, a ghost and a slime body" width="678" height="480" loading="lazy"><span class="n px">REAPERS</span><p>Ghosts and monsters.</p></div>
+    <div class="kit" style="--fc:var(--def)"><img class="zoom" src="img/btcg/kit_def.jpg" alt="Defender kit: hard-surface mech parts, chests, heads, arms and legs" width="685" height="480" loading="lazy"><span class="n px">DEFENDERS</span><p>Mechs. A teammate cleaned up the Defender rigs.</p></div>
+    <div class="kit" style="--fc:var(--rep)"><img class="zoom" src="img/btcg/kit_rep.jpg" alt="Replicator kit: crystals, a star, rings, curved arms and alien bodies" width="608" height="480" loading="lazy"><span class="n px">REPLICATORS</span><p>Crystal aliens.</p></div>
+  </div>
+  <figure class="lineup"><video data-src="vid/tcg_lineup.mp4" poster="vid/tcg_lineup.jpg" muted loop playsinline preload="none" aria-label="All 45 characters standing in three rows: mechs, crystal aliens, then ghosts and monsters"></video></figure>
+  <p class="cap vt">ALL 45, LINED UP</p>
+  <div class="flow">
+    <figure><img class="zoom" src="img/tcg_alien_clay.jpg" alt="Gray clay render of a character with its rig controls" width="1200" height="1200" loading="lazy"><figcaption class="vt">1. CLAY AND RIG</figcaption></figure>
+    <figure><img class="zoom" src="img/tcg_mech_mat.jpg" alt="Teal mech with materials, floating over the Earth" width="1200" height="1200" loading="lazy"><figcaption class="vt">2. MATERIALS</figcaption></figure>
+    <figure><img class="zoom" src="img/tcg_rig_mat.jpg" alt="Mech and alien in a fight pose with the light rig visible" width="850" height="1000" loading="lazy"><figcaption class="vt">3. POSE AND LIGHT RIG</figcaption></figure>
+    <figure><img class="zoom" src="img/tcg_rig_lit.jpg" alt="Lit render of the fight with a purple glow and a neon grid" width="850" height="1000" loading="lazy"><figcaption class="vt">4. FINAL LIGHT</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="boardH">
+  <div class="sechead"><h2 class="px" id="boardH">FROM CARD TO BOARD</h2><span class="vt">HOW THE GAME WORKS</span></div>
+  <div class="board">
+    <figure style="margin:0">
+      <img class="zoom realcard" src="img/btcg/card_velroz.jpg" alt="The printed card for Vel'roz, a Reaper: a pale one-eyed creature, with its cost, stats and ability text" width="337" height="466" loading="lazy">
+      <figcaption class="cap vt">A PRINTED CARD: VEL'ROZ, REAPER 13</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <div class="vert"><video data-src="vid/tcg_board.mp4" poster="vid/tcg_board.jpg" muted loop playsinline preload="none" aria-label="A player places a real card on The Board and the character appears on the screen"></video></div>
+      <figcaption class="cap vt">PLACING A CARD ON THE BOARD</figcaption>
+    </figure>
+    <div class="steps">
+      <ol>
+        <li><span class="num">1</span><p><b>Play a card.</b> Each card has conductive glyphs on the back. The Board reads them and knows which character it is.</p></li>
+        <li><span class="num">2</span><p><b>The character appears.</b> My 3D model shows up on the screen and plays its animations, so players watch the fight instead of imagining it.</p></li>
+        <li><span class="num">3</span><p><b>Make it feel like real cards.</b> Games on The Board were made for small game pieces. We tested many card and glyph materials so cards can be shuffled, stacked into a deck and kept in a binder. We cut our plastic cards and signs on a Cricut machine.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="photos">
+    <figure><img class="zoom" src="img/btcg/cards_hand.jpg" alt="A hand holding a fan of printed Beyond TCG cards next to The Board" width="1200" height="900" loading="lazy"><figcaption class="cap vt">OUR PRINTED CARDS</figcaption></figure>
+    <figure><img class="zoom" src="img/btcg/board_photo.jpg" alt="The Board from above during a game, with cards lined up on both sides" width="900" height="1200" loading="lazy"><figcaption class="cap vt">A GAME ON THE BOARD</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="artH">
+  <div class="sechead"><h2 class="px" id="artH">CARD ART</h2><span class="vt">LIT AND RENDERED IN BLENDER</span></div>
+  <p class="intro">I light, render and composite the card art for every character from the 3D models. I also made the poster in Photoshop. See more on the <a href="lighting.html">Lighting page</a>.</p>
+  <div class="art">
+    <figure><img class="zoom" src="img/tcg_alien_poster.jpg" alt="Alien card art: a dark alien glowing purple and pink in front of a red planet" width="1200" height="1200" loading="lazy"><figcaption><span class="n px">ALIEN</span><span class="d vt">NEON GLOW, OUTLINES, A RED PLANET</span></figcaption></figure>
+    <figure><img class="zoom" src="img/tcg_mech_poster.jpg" alt="Mech card art: a teal mech flying past the Earth in space" width="1200" height="1200" loading="lazy"><figcaption><span class="n px">MECH</span><span class="d vt">COOL SPACE LIGHT AGAINST THE EARTH</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="shotH">
+  <div class="sechead"><h2 class="px" id="shotH">ALIEN VS MECH, STEP BY STEP</h2><span class="vt">BLOCKOUT TO FINAL FRAME</span></div>
+  <div class="shots">
+    <figure><div class="vert"><video data-src="vid/tcg_step1.mp4" poster="vid/tcg_step1.jpg" muted loop playsinline preload="none" aria-label="Gray blockout of the mech punching the alien"></video></div><figcaption class="cap vt">1. BLOCKOUT AND ANIMATION</figcaption></figure>
+    <figure><div class="vert"><video data-src="vid/tcg_step2.mp4" poster="vid/tcg_step2.jpg" muted loop playsinline preload="none" aria-label="Lit render with smoke and a yellow flame on the mech's fist"></video></div><figcaption class="cap vt">2. MATERIALS, SMOKE, FIRE</figcaption></figure>
+    <figure><div class="vert"><video data-src="vid/tcg_step3.mp4" poster="vid/tcg_step3.jpg" muted loop playsinline preload="none" aria-label="Moody purple lighting pass of the fight"></video></div><figcaption class="cap vt">3. LIGHTING AND MOOD</figcaption></figure>
+    <figure><div class="vert"><video data-src="vid/alien_vs_mech.mp4" poster="vid/alien_vs_mech.jpg" muted loop playsinline preload="none" aria-label="Final manga-style frame with outlines, speed lines and katakana"></video></div><figcaption class="cap vt">4. FINAL MANGA STYLE</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="credH">
+  <div class="sechead"><h2 class="px" id="credH">CREDITS</h2><span class="vt">WHO DID WHAT</span></div>
+  <div class="credits">
+    <div>
+      <h3 class="px">CHARACTERS</h3>
+      <div class="who px">FRANK LIN</div>
+      <ul><li>Character design and concept</li><li>Modeling for all 45</li><li>Texturing and UV mapping</li><li>Rigging and animation</li><li>Lighting, rendering and card art</li><li>Poster</li></ul>
+    </div>
+    <div>
+      <h3 class="px">WITH HELP FROM THE TEAM</h3>
+      <ul><li>Designs for 4 or 5 starter characters</li><li>Defender rig cleanup</li></ul>
+    </div>
+    <span class="end px">THANKS FOR PLAYING</span>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <a class="next" href="girls-trip.html">
+    <span><span class="k vt">NEXT STAGE</span><br><span class="n px">GIRLS TRIP</span></span>
+    <span class="go">CONTINUE →</span>
+  </a>
+</section>
+<div style="height:40px"></div>
 </main>
-<footer class="footer">
-  <div class="wrap">
-    <div><strong>Frank Lin</strong>3D generalist and content creator<br>Entertainment Technology Center, Carnegie Mellon University</div>
-    <div>chuhsial@andrew.cmu.edu<br><a href="https://www.artstation.com/linfrank3">ArtStation</a> · <a href="https://www.linkedin.com/in/chuhsianglin">LinkedIn</a></div>
+
+<footer class="wrap" id="contact">
+  <span class="px blink" style="font-size:28px;color:var(--yellow)">CONTINUE?</span>
+  <div class="links vt">
+    <a href="mailto:franklinlin2479@gmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/chuhsianglin">LINKEDIN</a>
+    <a href="https://www.artstation.com/linfrank3">ARTSTATION</a>
   </div>
 </footer>
+
+<div class="lb" id="lb" hidden><button type="button" id="lbX">CLOSE</button></div>
 
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function start(v) {
+
+  /* Roster: 15 characters per faction, card art in img/btcg/. Add names here when they are known. */
+  var names = { rea: 'REAPERS', def: 'DEFENDERS', rep: 'REPLICATORS' };
+  var label = { rea: 'REAPER', def: 'DEFENDER', rep: 'REPLICATOR' };
+  var known = { rea13: "VEL'ROZ" };
+  var roster = [];
+  ['rea', 'def', 'rep'].forEach(function (f) {
+    for (var i = 1; i <= 15; i++) {
+      var id = f + (i < 10 ? '0' : '') + i;
+      roster.push({ f: f, n: known[id] || label[f] + ' ' + (i < 10 ? '0' : '') + i, img: 'img/btcg/' + id + '.jpg', th: 'img/btcg/' + id + '_t.jpg' });
+    }
+  });
+
+  var grid = document.getElementById('roster');
+  var view = document.getElementById('view');
+  var vPic = document.getElementById('vPic');
+  var btns = roster.map(function (c, i) {
+    var b = document.createElement('button');
+    b.className = 'slotc';
+    b.style.setProperty('--fc', 'var(--' + c.f + ')');
+    b.setAttribute('aria-label', c.n + ', ' + names[c.f]);
+    b.dataset.f = c.f;
+    b.innerHTML = '<img src="' + c.th + '" alt="" width="220" height="220" loading="lazy">';
+    b.addEventListener('click', function () { pick(i); });
+    b.addEventListener('mouseenter', function () { pick(i); });
+    grid.appendChild(b);
+    return b;
+  });
+  function pick(i) {
+    var c = roster[i];
+    btns.forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+    view.style.setProperty('--fc', 'var(--' + c.f + ')');
+    vPic.innerHTML = '<img src="' + c.img + '" width="600" height="840" alt="Card art of ' + c.n + ', ' + names[c.f] + '">';
+    document.getElementById('vName').textContent = c.n;
+    document.getElementById('vNo').textContent = (i < 9 ? '0' : '') + (i + 1) + '/45';
+    document.getElementById('vFac').textContent = names[c.f];
+  }
+  pick(23);
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var f = t.dataset.f;
+      document.querySelectorAll('.tab').forEach(function (o) { o.setAttribute('aria-pressed', o === t); });
+      btns.forEach(function (b) { b.hidden = f !== 'all' && b.dataset.f !== f; });
+    });
+  });
+
+  /* videos: load and play when on screen */
+  function load(v) {
     if (v.dataset.loaded) return; v.dataset.loaded = '1';
     var url = v.getAttribute('data-src');
-    function direct() { v.src = url; if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } }
+    function direct() { v.src = url; go(); }
+    function go() { if (reduce) { v.controls = true; return; } var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
     if (!window.fetch || location.protocol === 'file:') { direct(); return; }
     fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      v.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
-      if (reduce) { v.controls = true; return; }
-      var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+      v.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' })); go();
     }).catch(direct);
   }
   var vids = document.querySelectorAll('video[data-src]');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { start(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px' });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.dataset.loaded) load(v); else if (!reduce) v.play().catch(function () {}); }
+        else if (v.dataset.loaded) v.pause();
+      });
+    }, { rootMargin: '200px' });
     vids.forEach(function (v) { io.observe(v); });
-  } else { vids.forEach(start); }
-})();
-</script>
-<script id="lb-js">
-(function () {
-  var box = document.createElement('div');
-  box.className = 'lb'; box.hidden = true;
-  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">×</button><div class="lb-scroll"><img alt=""></div><p class="lb-tip">Swipe to see more · tap outside to close</p>';
-  document.body.appendChild(box);
-  var big = box.querySelector('img'), scroll = box.querySelector('.lb-scroll'), tip = box.querySelector('.lb-tip');
-  function close() { box.hidden = true; document.documentElement.style.overflow = ''; }
-  box.addEventListener('click', function (e) { if (e.target === box || e.target === scroll || e.target.classList.contains('lb-x')) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.querySelectorAll('main img').forEach(function (im) {
-    if (im.closest('a') || im.closest('.compare-frame')) return;
-    im.classList.add('zoomable');
-    im.addEventListener('click', function () {
-      big.src = im.currentSrc || im.src; big.alt = im.alt;
-      var wide = im.naturalWidth / Math.max(1, im.naturalHeight) > 1.7 && window.innerWidth < 760;
-      box.classList.toggle('wide', wide); tip.hidden = !wide;
-      box.hidden = false; document.documentElement.style.overflow = 'hidden'; scroll.scrollLeft = 0;
-    });
+  } else { vids.forEach(load); }
+
+  /* image zoom */
+  var lb = document.getElementById('lb'), big = document.createElement('img'); lb.appendChild(big);
+  function close() { lb.hidden = true; document.documentElement.style.overflow = ''; }
+  document.querySelectorAll('img.zoom').forEach(function (im) {
+    im.tabIndex = 0;
+    function open() { big.src = im.currentSrc || im.src; big.alt = im.alt; lb.hidden = false; document.documentElement.style.overflow = 'hidden'; document.getElementById('lbX').focus(); }
+    im.addEventListener('click', open);
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
   });
+  lb.addEventListener('click', function (e) { if (e.target !== big) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 </body>
