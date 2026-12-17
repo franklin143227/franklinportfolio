@@ -190,9 +190,11 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     <div class="wrap">
       <a class="brand px" href="index.html">FRANK LIN</a>
       <nav class="nav vt" aria-label="Main">
-        <a href="index.html#work">WORK</a>
-        <a href="index.html#film">FILM</a>
-        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#work" aria-current="page">WORK</a>
+        <a href="3d.html">3D</a>
+        <a href="vfx.html">VFX</a>
+        <a href="lighting.html">LIGHTING</a>
+        <a href="film.html">FILM</a>
         <a href="#contact">CONTACT</a>
       </nav>
     </div>
@@ -251,9 +253,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="sechead"><h2 class="px" id="kitH">3 KITS, 45 CHARACTERS</h2><span class="vt">HOW I MADE THEM FAST</span></div>
   <p class="intro">Making 45 characters one by one would not fit in one semester. So I built one kit of modular parts for each faction. Every character starts from its kit, then gets its own shapes, colors and details, so the set was fast to make and every fighter still looks different.</p>
   <div class="kits">
-    <div class="kit" style="--fc:var(--rea)"><img class="zoom" src="img/btcg/kit_rea.jpg" alt="Reaper kit: clay parts like a witch hat, a chain ring, a hood, a ghost and a slime body" width="678" height="480" loading="lazy"><span class="n px">REAPERS</span><p>Ghosts and monsters.</p></div>
-    <div class="kit" style="--fc:var(--def)"><img class="zoom" src="img/btcg/kit_def.jpg" alt="Defender kit: hard-surface mech parts, chests, heads, arms and legs" width="685" height="480" loading="lazy"><span class="n px">DEFENDERS</span><p>Mechs. A teammate cleaned up the Defender rigs.</p></div>
-    <div class="kit" style="--fc:var(--rep)"><img class="zoom" src="img/btcg/kit_rep.jpg" alt="Replicator kit: crystals, a star, rings, curved arms and alien bodies" width="608" height="480" loading="lazy"><span class="n px">REPLICATORS</span><p>Crystal aliens.</p></div>
+    <div class="kit" style="--fc:var(--rea)"><img class="zoom" src="img/kit_rea.jpg" alt="Reaper kit: clay parts like a witch hat, a chain ring, a hood, a ghost and a slime body" width="678" height="480" loading="lazy"><span class="n px">REAPERS</span><p>Ghosts and monsters.</p></div>
+    <div class="kit" style="--fc:var(--def)"><img class="zoom" src="img/kit_def.jpg" alt="Defender kit: hard-surface mech parts, chests, heads, arms and legs" width="685" height="480" loading="lazy"><span class="n px">DEFENDERS</span><p>Mechs. A teammate cleaned up the Defender rigs.</p></div>
+    <div class="kit" style="--fc:var(--rep)"><img class="zoom" src="img/kit_rep.jpg" alt="Replicator kit: crystals, a star, rings, curved arms and alien bodies" width="608" height="480" loading="lazy"><span class="n px">REPLICATORS</span><p>Crystal aliens.</p></div>
   </div>
   <figure class="lineup"><video data-src="vid/tcg_lineup.mp4" poster="vid/tcg_lineup.jpg" muted loop playsinline preload="none" aria-label="All 45 characters standing in three rows: mechs, crystal aliens, then ghosts and monsters"></video></figure>
   <p class="cap vt">ALL 45, LINED UP</p>
@@ -269,7 +271,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="sechead"><h2 class="px" id="boardH">FROM CARD TO BOARD</h2><span class="vt">HOW THE GAME WORKS</span></div>
   <div class="board">
     <figure style="margin:0">
-      <img class="zoom realcard" src="img/btcg/card_velroz.jpg" alt="The printed card for Vel'roz, a Reaper: a pale one-eyed creature, with its cost, stats and ability text" width="337" height="466" loading="lazy">
+      <img class="zoom realcard" src="img/card_velroz.jpg" alt="The printed card for Vel'roz, a Reaper: a pale one-eyed creature, with its cost, stats and ability text" width="337" height="466" loading="lazy">
       <figcaption class="cap vt">A PRINTED CARD: VEL'ROZ, REAPER 13</figcaption>
     </figure>
     <figure style="margin:0">
@@ -285,8 +287,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     </div>
   </div>
   <div class="photos">
-    <figure><img class="zoom" src="img/btcg/cards_hand.jpg" alt="A hand holding a fan of printed Beyond TCG cards next to The Board" width="1200" height="900" loading="lazy"><figcaption class="cap vt">OUR PRINTED CARDS</figcaption></figure>
-    <figure><img class="zoom" src="img/btcg/board_photo.jpg" alt="The Board from above during a game, with cards lined up on both sides" width="900" height="1200" loading="lazy"><figcaption class="cap vt">A GAME ON THE BOARD</figcaption></figure>
+    <figure><img class="zoom" src="img/cards_hand.jpg" alt="A hand holding a fan of printed Beyond TCG cards next to The Board" width="1200" height="900" loading="lazy"><figcaption class="cap vt">OUR PRINTED CARDS</figcaption></figure>
+    <figure><img class="zoom" src="img/board_photo.jpg" alt="The Board from above during a game, with cards lined up on both sides" width="900" height="1200" loading="lazy"><figcaption class="cap vt">A GAME ON THE BOARD</figcaption></figure>
   </div>
 </section>
 
@@ -349,7 +351,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Roster: 15 characters per faction, card art in img/btcg/. Add names here when they are known. */
+  /* Roster: 15 characters per faction, card art in img/. Add names here when they are known. */
   var names = { rea: 'REAPERS', def: 'DEFENDERS', rep: 'REPLICATORS' };
   var label = { rea: 'REAPER', def: 'DEFENDER', rep: 'REPLICATOR' };
   var known = { rea13: "VEL'ROZ" };
@@ -357,7 +359,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   ['rea', 'def', 'rep'].forEach(function (f) {
     for (var i = 1; i <= 15; i++) {
       var id = f + (i < 10 ? '0' : '') + i;
-      roster.push({ f: f, n: known[id] || label[f] + ' ' + (i < 10 ? '0' : '') + i, img: 'img/btcg/' + id + '.jpg', th: 'img/btcg/' + id + '_t.jpg' });
+      roster.push({ f: f, n: known[id] || label[f] + ' ' + (i < 10 ? '0' : '') + i, img: 'img/' + id + '.jpg', th: 'img/' + id + '_t.jpg' });
     }
   });
 
