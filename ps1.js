@@ -82,4 +82,12 @@
       });
     }, bar);
   });
+
+  /* Instagram post phones: play while on screen */
+  var phones = document.getElementById('phones');
+  if (phones && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { each('video', function (v) { if (e.isIntersecting) playVideo(v); else v.pause(); }, phones); });
+    }, { threshold: 0.4 }).observe(phones);
+  }
 })();
