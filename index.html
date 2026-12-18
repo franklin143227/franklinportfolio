@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frank Lin · 3D Artist</title>
+<title>Frank Lin · 3D Artist and Content Creator</title>
 <meta name="claude:search" content="A game-style 3D artist portfolio home page. Switch between three characters, each in its own colored world, then pick projects shown as PS1 game cases that float and play video on hover. Films appear as letterboxed cutscenes with subtitles.">
-<meta name="description" content="Frank Lin, 3D artist at the Entertainment Technology Center, Carnegie Mellon University. Characters, animation, rigging and lighting for games and film.">
+<meta name="description" content="Frank Lin, 3D artist and content creator at the Entertainment Technology Center, Carnegie Mellon University. Characters, animation, lighting, films and social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&display=swap" rel="stylesheet">
@@ -113,6 +113,7 @@ img,video{display:block;max-width:100%;height:auto}
 .cut .skip{position:absolute;right:10px;bottom:1.5%;font-size:18px;color:#fff;opacity:.55;padding:0 6px}
 .cut:hover .skip{opacity:1;background:var(--yellow);color:#0a1030;animation:blink 1s steps(1) infinite}
 .about{display:flex;gap:64px;align-items:center}
+.toolset{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.toolset .tk{font-size:20px;color:#0a1030;background:var(--cyan);padding:0 8px;line-height:1.3}
 .about img{width:360px;aspect-ratio:4/5;object-fit:cover;border:4px solid var(--ink);box-shadow:10px 10px 0 #02040c;flex:none}
 .about h2{margin:0;font-size:56px;line-height:1;color:#fff}
 .about p{margin:0;font-size:18px;line-height:1.7;max-width:640px}
@@ -190,7 +191,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
         <a href="3d.html">3D</a>
         <a href="lighting.html">LIGHTING</a>
         <a href="vfx.html">VFX</a>
-        <a href="#film">CONTENT</a>
+        <a href="film.html">CONTENT</a>
         <a href="#about">ABOUT</a>
       </nav>
     </div>
@@ -199,7 +200,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   <div class="stage" id="stage" style="--accent:#7fe3ff">
     <div class="ring"></div>
     <model-viewer class="on" data-i="0" data-model="defender.glb" alt="A Defender mech from Beyond TCG, a 3D model you can drag to look around" animation-name="Max Idle" camera-orbit="90deg 82deg 82%" min-camera-orbit="55deg 62deg auto" max-camera-orbit="125deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1" exposure="1"></model-viewer>
-    <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="zara_warm.hdr" tone-mapping="neutral" shadow-intensity="1" exposure="1.35"></model-viewer>
+    <model-viewer data-i="1" data-model="zara.glb" alt="Zara from Girls Trip, a 3D model you can drag to look around" animation-name="Zara Idle" camera-orbit="0deg 84deg 78%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="zara_dim.hdr" tone-mapping="neutral" shadow-intensity="1" exposure="1.1"></model-viewer>
     <model-viewer data-i="2" data-model="creature.glb" alt="The Backrooms creature, a 3D model you can drag to look around" animation-name="Monster Idle" camera-orbit="0deg 84deg 104%" min-camera-orbit="-35deg 62deg auto" max-camera-orbit="35deg 96deg auto" exposure="1.25" camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" autoplay environment-image="studio.hdr" tone-mapping="commerce" shadow-intensity="1"></model-viewer>
   </div>
   <button class="arrow prev" id="prev" aria-label="Previous character"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -208,8 +209,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 
   <div class="me">
     <h1 class="px">FRANK LIN</h1>
-    <p class="role vt">3D ARTIST</p>
-    <p>I make characters and bring them to life. I also rig, animate and light.</p>
+    <p class="role vt">3D ARTIST AND CONTENT CREATOR</p>
+    <p>I make characters and bring them to life. I also rig, animate, light and make content for social media.</p>
   </div>
 
   <div class="pick">
@@ -283,7 +284,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 
 <section id="film">
   <div class="wrap" style="padding-bottom:120px;display:flex;flex-direction:column;gap:44px">
-    <div class="sechead"><h2 class="px">FILM &amp; CONTENT</h2><a class="vt" href="film.html">SEE ALL FILMS →</a></div>
+    <div class="sechead"><h2 class="px">CONTENT</h2><a class="vt" href="film.html">SEE ALL CONTENT →</a></div>
     <div class="films">
       <a class="cut" href="https://youtu.be/wJNYiil1GPg">
         <div class="frame">
@@ -294,23 +295,23 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
         </div>
         <div class="meta"><span class="k vt">SHORT FILM · 2025</span><span class="n px">EXIT TO INFINITY</span><p>Producer, lighting designer, assistant editor.</p></div>
       </a>
-      <a class="cut" href="https://vimeo.com/780322515">
+      <a class="cut" href="https://www.instagram.com/p/DgsOwQ4FqBo/">
         <div class="frame">
-          <img src="img/film_delusion.jpg" alt="Black and white 16mm still of three people asleep on a couch" width="960" height="480" loading="lazy">
+          <img src="film_tcgpost.jpg" alt="Three Instagram slides styled like PS1 game screens: a game box, a deck select and a VS screen" width="960" height="480" loading="lazy">
           <span class="tag vt">CUTSCENE 02</span>
-          <span class="sub">A man can't let go of his parents, so he dresses up as them.</span>
+          <span class="sub">Our card game, told as five screens from an old PS1 game.</span>
           <span class="skip vt">ENTER ▸</span>
         </div>
-        <div class="meta"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">DELUSION</span><p>Writer, director, cinematographer, editor.</p></div>
+        <div class="meta"><span class="k vt">INSTAGRAM POSTS · 2026</span><span class="n px">BEYOND TCG SPOTLIGHT</span><p>Designed in Canva with our renders and card art.</p></div>
       </a>
-      <a class="cut" href="https://vimeo.com/778009740">
+      <a class="cut" href="https://www.instagram.com/reel/Dfr12icBzks/">
         <div class="frame">
-          <img src="img/film_coffee.jpg" alt="Black and white 16mm close-up of a hand beside a coffee maker" width="960" height="480" loading="lazy">
+          <img src="film_schell.jpg" alt="Jesse Schell sitting in his office under the title Jesse Schell's Top 4" width="960" height="480" loading="lazy">
           <span class="tag vt">CUTSCENE 03</span>
-          <span class="sub">A sleepy student drinks coffee before class, and still falls asleep.</span>
+          <span class="sub">Game designer Jesse Schell picks his top 4.</span>
           <span class="skip vt">ENTER ▸</span>
         </div>
-        <div class="meta"><span class="k vt">16MM B&amp;W · 2022</span><span class="n px">COFFEE</span><p>Director, cinematographer, editor, producer.</p></div>
+        <div class="meta"><span class="k vt">INSTAGRAM REEL · ETC · 2026</span><span class="n px">JESSE SCHELL'S TOP 4</span><p>Filmed and edited for the ETC account.</p></div>
       </a>
     </div>
   </div>
@@ -321,9 +322,11 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
     <img src="img/frank.jpg" alt="Frank Lin in an olive bomber jacket on a yellow bridge in Pittsburgh" width="800" height="1000" loading="lazy">
     <div style="flex:1;display:flex;flex-direction:column;gap:20px">
       <h2 class="px">HI, I'M FRANK.</h2>
-      <p>I'm a 3D artist at the Entertainment Technology Center at Carnegie Mellon University. I make characters for games, animated shorts and immersive spaces, and I also rig, animate and light them, so I work well with every department.</p>
+      <p>I'm a 3D artist and content creator at the Entertainment Technology Center at Carnegie Mellon University. I make characters for games, animated shorts and immersive spaces, and I also rig, animate and light them, so I work well with every department.</p>
+      <p>I also love making content. As the ETC's Social Media Assistant, I film interviews, edit Reels and design posts, and my favorite part is bringing my 3D work into them.</p>
       <p>Before CMU, I studied Film and Media Arts at the University of Utah. Film is still where my love of storytelling comes from.</p>
-      <span class="tools vt">BLENDER · MAYA · ZBRUSH · SUBSTANCE · UNITY · UNREAL</span>
+      <div class="toolset"><span class="tk vt">3D</span><span class="tools vt">BLENDER · MAYA · ZBRUSH · SUBSTANCE · UNITY · UNREAL</span></div>
+      <div class="toolset"><span class="tk vt">CONTENT</span><span class="tools vt">PREMIERE PRO · PHOTOSHOP · CANVA · FIGMA · INSTAGRAM REELS</span></div>
     </div>
   </div>
 </section>
