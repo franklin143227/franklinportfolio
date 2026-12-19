@@ -628,3 +628,54 @@ a.item:hover .ipic img { transform: scale(1.05); }
 .tc em { font-family: var(--f-display); font-style: normal; font-size: 40px; color: #fff; text-shadow: 4px 4px 0 #c02626; margin-top: 8px; }
 @media (max-width: 1000px) { .sm-role { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Game UI layer: PS1 menu language in small doses ===== */
+/* headings: Handjet, a dot-matrix game font that stays readable */
+h1, h2, h1.px, h2.px, .meta .n.px, .cut .cmeta .n, .nextstage .n, .roll .who, .rtitle, .tc b,
+.view .nm.px, .kit .n.px, .art .n.px, .next .n.px, .credits .who.px, .footer .cont, .sechead h2, .banner {
+  font-family: Handjet, Silkscreen, monospace !important; font-weight: 700 !important; letter-spacing: .02em !important;
+}
+/* menu cursor: a blinking arrow next to the hovered or current menu item */
+.topbar nav a, .nav a { position: relative; }
+.topbar nav a::before, .nav a::before {
+  content: ""; position: absolute; left: -13px; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left: 7px solid #ffd23f;
+  opacity: 0; transition: opacity .1s;
+}
+.topbar nav a:hover::before, .nav a:hover::before, .topbar nav a:focus-visible::before, .nav a:focus-visible::before,
+.topbar nav a[aria-current="page"]::before { opacity: 1; animation: cursorblink 1s steps(1) infinite; }
+@keyframes cursorblink { 50% { opacity: 0; } }
+/* select box: corner brackets lock onto the thing you point at */
+.skill, a.item, .nextstage, a.next { position: relative; }
+.skill::after, a.item::after, .cut .frame::after, .nextstage::after, .rcover::after, a.next::after, .tile::after {
+  content: ""; position: absolute; inset: 7px; z-index: 4; pointer-events: none; opacity: 0; transform: scale(1.05);
+  transition: opacity .12s, transform .18s cubic-bezier(.2,1.3,.4,1);
+  background:
+    linear-gradient(#ffd23f 0 0) 0 0/16px 2px, linear-gradient(#ffd23f 0 0) 0 0/2px 16px,
+    linear-gradient(#ffd23f 0 0) 100% 0/16px 2px, linear-gradient(#ffd23f 0 0) 100% 0/2px 16px,
+    linear-gradient(#ffd23f 0 0) 0 100%/16px 2px, linear-gradient(#ffd23f 0 0) 0 100%/2px 16px,
+    linear-gradient(#ffd23f 0 0) 100% 100%/16px 2px, linear-gradient(#ffd23f 0 0) 100% 100%/2px 16px;
+  background-repeat: no-repeat;
+}
+.tile { position: relative; }
+.tile::after { inset: -6px; }
+.skill:hover::after, .skill.playing::after, a.item:hover::after, .cut:hover .frame::after, .cut:focus-visible .frame::after,
+.nextstage:hover::after, .rcard:hover .rcover::after, a.next:hover::after, .tile:hover::after, a.item:focus-visible::after,
+.nextstage:focus-visible::after, a.next:focus-visible::after { opacity: 1; transform: none; }
+/* PlayStation button prompt */
+.pb { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%;
+  font: 700 10px/1 system-ui, sans-serif; font-style: normal; vertical-align: -3px; }
+/* page change: a quick wipe with NOW LOADING, like a disc loading */
+.wipe { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: #05070f; transform: scaleY(0); transform-origin: 50% 100%; }
+.wipe span { position: absolute; right: 32px; bottom: 26px; font: 14px Silkscreen, monospace; color: #ffd23f; opacity: 0; }
+body.leaving .wipe { transform: scaleY(1); transition: transform .22s cubic-bezier(.7,0,.3,1); }
+body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: cursorblink .5s steps(1) infinite .2s; }
+@media (prefers-reduced-motion: reduce) { .wipe { display: none; } .topbar nav a::before, .nav a::before { animation: none !important; } }
+@media (hover: none) { .topbar nav a::before, .nav a::before { display: none; } }
+
+/* Handjet is narrow, so headings go a size up */
+h1 { font-size: clamp(48px, 7.6vw, 108px); line-height: .92; }
+.page-head h1 { font-size: clamp(42px, 6.6vw, 76px); }
+h2 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1; }
+.cut .cmeta .n, .nextstage .n { font-size: 26px; }
+.roll .who { font-size: 34px; }
+.footer .cont { font-size: 40px; }

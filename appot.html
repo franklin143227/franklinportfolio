@@ -6,7 +6,7 @@
 <title>APPOT: A Long Jog</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&family=Handjet:wght@500;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
   :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -358,7 +358,7 @@
     </div>
   </section>
 <section class="wrap" aria-labelledby="credits"><div class="roll"><h2 id="credits">CREDITS</h2><div><h3>A SOLO PROJECT BY</h3><div class="who">FRANK LIN</div><ul><li>Story adaptation and script</li><li>Character design</li><li>Character modeling and rigging</li><li>Animation and scene layout</li><li>Lighting, effects and rendering</li></ul></div><div><h3>ENVIRONMENTS</h3><ul><li>Built from free asset packs, laid out, lit and color-tuned for the CAVERN</li></ul></div><div><h3>SUPERVISOR</h3><ul><li>John</li></ul></div><div><h3>MADE AT</h3><ul><li>Entertainment Technology Center, Carnegie Mellon University</li></ul></div><span class="end">THANKS FOR PLAYING</span></div></section>
-    <section class="wrap area"><a class="nextstage" href="3d.html"><span><span class="k">KEEP PLAYING</span><span class="n">MORE 3D AND ANIMATION</span></span><span class="go">CONTINUE →</span></a></section>
+    <section class="wrap area"><a class="nextstage" href="3d.html"><span><span class="k">KEEP PLAYING</span><span class="n">MORE 3D AND ANIMATION</span></span><span class="go"><i class="pb">✕</i>CONTINUE</span></a></section>
 </main>
 
 <!-- 10. Ending -->
@@ -473,5 +473,10 @@
 })();
 </script>
 <script src="ps1.js"></script>
+<div class="wipe" aria-hidden="true"><span>NOW LOADING</span></div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(function(){location.href=a.href},240)});
+addEventListener('pageshow',function(){document.body.classList.remove('leaving')});
+</script>
 </body>
 </html>

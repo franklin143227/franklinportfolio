@@ -6,7 +6,7 @@
 <title>Girls Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&family=Handjet:wght@500;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
 </head>
@@ -98,7 +98,7 @@
   <section class="wrap" aria-labelledby="credits"><div class="roll"><h2 id="credits">CREDITS</h2><div><h3>CHARACTER, CAR, LOOK DEV AND LIGHTING</h3><div class="who">FRANK LIN</div><ul><li>Character modeling and sculpting</li><li>Car modeling</li><li>Scene, materials and lighting</li><li>Camera animation</li></ul></div><div><h3>ORIGINAL ALBUM COVER</h3><ul><li>Zara Larsson and her label</li></ul></div><span class="end">THANKS FOR PLAYING</span></div></section>
   
   <section class="wrap area">
-    <a class="nextstage" href="backrooms.html"><span><span class="k">NEXT STAGE</span><span class="n">BACKROOMS</span></span><span class="go">CONTINUE →</span></a>
+    <a class="nextstage" href="backrooms.html"><span><span class="k">NEXT STAGE</span><span class="n">BACKROOMS</span></span><span class="go"><i class="pb">✕</i>CONTINUE</span></a>
   </section>
 </main>
 <footer class="footer" id="contact">
@@ -156,5 +156,10 @@
 })();
 </script>
 <script src="ps1.js"></script>
+<div class="wipe" aria-hidden="true"><span>NOW LOADING</span></div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(function(){location.href=a.href},240)});
+addEventListener('pageshow',function(){document.body.classList.remove('leaving')});
+</script>
 </body>
 </html>
