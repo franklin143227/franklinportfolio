@@ -8,8 +8,10 @@
 <meta name="description" content="Frank Lin, 3D artist and content creator at the Entertainment Technology Center, Carnegie Mellon University. Characters, animation, lighting, films and social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Sora:wght@400;600&family=Handjet:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&family=VT323&family=Sora:wght@400;600&family=Handjet:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Handjet UI';src:url('handjet-ui-500.woff2') format('woff2');font-weight:400;font-display:swap;size-adjust:125%}@font-face{font-family:'Handjet UI';src:url('handjet-ui-700.woff2') format('woff2');font-weight:700;font-display:swap;size-adjust:125%}
+
 :root{--bg:#060a1c;--ink:#dbe8ff;--soft:#b4c3e0;--mute:#9fb3d9;--line:#2a4680;--yellow:#ffd23f;--cyan:#7fe3ff;--orange:#ff9a3c;--red:#e23b3b;--panel:#0a1534}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -18,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,s
 a{color:var(--cyan)}a:hover{color:var(--yellow)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
 img,video{display:block;max-width:100%;height:auto}
-.px{font-family:Silkscreen,monospace;font-weight:700}
+.px{font-family:'Handjet UI',monospace;font-weight:700}
 .vt{font-family:VT323,monospace}
 .wrap{max-width:1440px;margin:0 auto;padding:0 64px}
 .scan{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px);pointer-events:none}
@@ -59,7 +61,7 @@ img,video{display:block;max-width:100%;height:auto}
 .tile.on .p1{display:block}
 .pick .proj{font-size:20px;color:#fff}
 .pick .did{font-size:22px;line-height:1.3;color:rgba(255,255,255,.86)}
-.btn{display:inline-block;font-family:Silkscreen,monospace;font-size:14px;color:#0a1030;background:var(--yellow);padding:10px 16px;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.45);transition:transform .15s}
+.btn{display:inline-block;font-family:'Handjet UI',monospace;font-size:14px;color:#0a1030;background:var(--yellow);padding:10px 16px;text-decoration:none;box-shadow:4px 4px 0 rgba(0,0,0,.45);transition:transform .15s}
 .btn:hover{color:#0a1030;transform:translate(-2px,-2px)}
 
 /* cases */
@@ -69,8 +71,8 @@ img,video{display:block;max-width:100%;height:auto}
 .case{position:relative;display:flex;border:2px solid var(--mute);border-radius:6px;overflow:hidden;background:#0a1230;box-shadow:6px 6px 0 #02040c;transition:transform .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
 .case:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 35%)}
 .spine{width:32px;flex:none;background:#0a0f22;border-right:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:10px}
-.spine b{font-family:Silkscreen,monospace;font-size:11px;font-weight:400;color:#0a1030;background:var(--cyan);padding:2px 4px}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Silkscreen,monospace;font-weight:700;font-size:15px;color:var(--orange);white-space:nowrap}
+.spine b{font-family:'Handjet UI',monospace;font-size:11px;font-weight:400;color:#0a1030;background:var(--cyan);padding:2px 4px}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Handjet UI',monospace;font-weight:700;font-size:15px;color:var(--orange);white-space:nowrap}
 .cover{position:relative;flex:1;min-width:0}
 .cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover video{opacity:0;transition:opacity .3s}
@@ -78,7 +80,7 @@ img,video{display:block;max-width:100%;height:auto}
 .slot:hover .case{transform:translateY(-12px) rotate(-1.5deg)}
 @keyframes float{0%{transform:translateY(-14px) rotate(-2deg)}50%{transform:translateY(-22px) rotate(1deg)}100%{transform:translateY(-14px) rotate(-2deg)}}
 .slot.sel .case{animation:float 2.4s ease-in-out infinite;box-shadow:0 30px 26px rgba(0,0,0,.55),6px 6px 0 #02040c}
-.slot .label{font-family:Silkscreen,monospace;font-size:15px;color:var(--mute)}
+.slot .label{font-family:'Handjet UI',monospace;font-size:15px;color:var(--mute)}
 .slot.sel .label{color:var(--yellow)}
 .main4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:24px}
 .main4 .case{aspect-ratio:302/340}
@@ -176,7 +178,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 /* headings: Handjet, a dot-matrix game font that stays readable */
 h1, h2, h1.px, h2.px, .meta .n.px, .cut .cmeta .n, .nextstage .n, .roll .who, .rtitle, .tc b,
 .view .nm.px, .kit .n.px, .art .n.px, .next .n.px, .credits .who.px, .footer .cont, .sechead h2, .banner {
-  font-family: Handjet, Silkscreen, monospace !important; font-weight: 700 !important; letter-spacing: .02em !important;
+  font-family: Handjet, 'Handjet UI', monospace !important; font-weight: 700 !important; letter-spacing: .02em !important;
 }
 /* menu cursor: a blinking arrow next to the hovered or current menu item */
 .topbar nav a, .nav a { position: relative; }
@@ -209,7 +211,7 @@ h1, h2, h1.px, h2.px, .meta .n.px, .cut .cmeta .n, .nextstage .n, .roll .who, .r
   font: 700 10px/1 system-ui, sans-serif; font-style: normal; vertical-align: -3px; }
 /* page change: a quick wipe with NOW LOADING, like a disc loading */
 .wipe { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: #05070f; transform: scaleY(0); transform-origin: 50% 100%; }
-.wipe span { position: absolute; right: 32px; bottom: 26px; font: 14px Silkscreen, monospace; color: #ffd23f; opacity: 0; }
+.wipe span { position: absolute; right: 32px; bottom: 26px; font: 14px 'Handjet UI', monospace; color: #ffd23f; opacity: 0; }
 body.leaving .wipe { transform: scaleY(1); transition: transform .22s cubic-bezier(.7,0,.3,1); }
 body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: cursorblink .5s steps(1) infinite .2s; }
 @media (prefers-reduced-motion: reduce) { .wipe { display: none; } .topbar nav a::before, .nav a::before { animation: none !important; } }
@@ -221,7 +223,7 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
 /* demo reel */
 .reel-frame{position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.45)}
 .reel-frame video{display:block;width:100%;height:100%}
-.reel-sound{position:absolute;right:14px;top:14px;font:13px/1 Silkscreen,monospace;color:#0a1030;background:var(--yellow);border:0;padding:9px 12px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.reel-sound{position:absolute;right:14px;top:14px;font:13px/1 'Handjet UI',monospace;color:#0a1030;background:var(--yellow);border:0;padding:9px 12px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
 .reel-sound[aria-pressed="true"]{background:#fff}
 .me .btn{margin-top:22px}
 /* demo mode: a bar fills under the current character before it switches */
@@ -230,6 +232,8 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
 @keyframes tfill{to{width:100%}}
 .more4 .slot.demo .case{transform:translateY(-12px) rotate(-1.5deg)}
 @media (max-width:760px){.reel-frame{box-shadow:4px 4px 0 rgba(0,0,0,.45)}.me .btn{margin-bottom:22px}}
+/* the big outlined name behind the character stays in the blocky pixel font: it is decoration, and Handjet's dots look busy when outlined */
+.bigname{font-family:Silkscreen,monospace !important}
 </style>
 </head>
 <body>
@@ -275,9 +279,9 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
 
   <div class="pick">
     <div class="tiles" role="group" aria-label="Choose a character">
-      <button class="tile on" data-i="0" aria-label="Defender, Beyond TCG" aria-pressed="true"><span class="p1 px">1P</span><img src="img/char_defender_3d.jpg" alt=""></button>
+      <button class="tile on" data-i="0" aria-label="Defender, Beyond TCG" aria-pressed="true"><span class="p1 px">1P</span><img src="tile_defender.jpg" alt=""></button>
       <button class="tile" data-i="1" aria-label="Zara, Girls Trip" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_zara.jpg" alt=""></button>
-      <button class="tile" data-i="2" aria-label="Creature, Backrooms" aria-pressed="false"><span class="p1 px">1P</span><img src="img/char_creature.jpg" alt=""></button>
+      <button class="tile" data-i="2" aria-label="Creature, Backrooms" aria-pressed="false"><span class="p1 px">1P</span><img src="tile_creature.jpg" alt=""></button>
     </div>
     <span class="proj px" id="cProj">BEYOND TCG</span>
     <span class="did vt" id="cDid">ONE OF 45 CHARACTERS · MODEL, TEXTURE, RIG, ANIMATE</span>

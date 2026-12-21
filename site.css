@@ -1,4 +1,5 @@
-/* PS1 game look, matches the home page: deep navy, pixel headings (Silkscreen), VT323 labels, Sora body, yellow and cyan accents, square corners. */
+@font-face{font-family:'Handjet UI';src:url('handjet-ui-500.woff2') format('woff2');font-weight:400;font-display:swap;size-adjust:125%}@font-face{font-family:'Handjet UI';src:url('handjet-ui-700.woff2') format('woff2');font-weight:700;font-display:swap;size-adjust:125%}
+/* PS1 game look, matches the home page: deep navy, pixel headings (Handjet), VT323 labels, Sora body, yellow and cyan accents, square corners. */
 :root {
   color-scheme: dark;
   --bg: #060a1c;
@@ -16,7 +17,7 @@
   --ink-soft: #b4c3e0;
   --orange: #ffd23f;
   --orange-deep: #7fe3ff;
-  --f-display: Silkscreen, "Courier New", monospace;
+  --f-display: 'Handjet UI', "Courier New", monospace;
   --f-label: VT323, "Courier New", monospace;
   --f-body: Sora, system-ui, sans-serif;
   --wrap: 1312px;
@@ -633,7 +634,7 @@ a.item:hover .ipic img { transform: scale(1.05); }
 /* headings: Handjet, a dot-matrix game font that stays readable */
 h1, h2, h1.px, h2.px, .meta .n.px, .cut .cmeta .n, .nextstage .n, .roll .who, .rtitle, .tc b,
 .view .nm.px, .kit .n.px, .art .n.px, .next .n.px, .credits .who.px, .footer .cont, .sechead h2, .banner {
-  font-family: Handjet, Silkscreen, monospace !important; font-weight: 700 !important; letter-spacing: .02em !important;
+  font-family: Handjet, 'Handjet UI', monospace !important; font-weight: 700 !important; letter-spacing: .02em !important;
 }
 /* menu cursor: a blinking arrow next to the hovered or current menu item */
 .topbar nav a, .nav a { position: relative; }
@@ -666,7 +667,7 @@ h1, h2, h1.px, h2.px, .meta .n.px, .cut .cmeta .n, .nextstage .n, .roll .who, .r
   font: 700 10px/1 system-ui, sans-serif; font-style: normal; vertical-align: -3px; }
 /* page change: a quick wipe with NOW LOADING, like a disc loading */
 .wipe { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: #05070f; transform: scaleY(0); transform-origin: 50% 100%; }
-.wipe span { position: absolute; right: 32px; bottom: 26px; font: 14px Silkscreen, monospace; color: #ffd23f; opacity: 0; }
+.wipe span { position: absolute; right: 32px; bottom: 26px; font: 14px 'Handjet UI', monospace; color: #ffd23f; opacity: 0; }
 body.leaving .wipe { transform: scaleY(1); transition: transform .22s cubic-bezier(.7,0,.3,1); }
 body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: cursorblink .5s steps(1) infinite .2s; }
 @media (prefers-reduced-motion: reduce) { .wipe { display: none; } .topbar nav a::before, .nav a::before { animation: none !important; } }
