@@ -126,6 +126,17 @@
     if (IO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) playVideo(v); else v.pause(); }, { threshold: 0.35 }).observe(v);
   });
 
+  /* Carousel posts: slide every 1.8 s while on screen; a click or tap shows the next photo */
+  each('[data-car]', function (car) {
+    var strip = car.querySelector('.cstrip'), dots = car.querySelectorAll('.cdots i'), n = strip.children.length, at = 0, vis = false, touched = false;
+    function go(i) { at = (i + n) % n; strip.style.transform = 'translateX(' + (-100 * at) + '%)'; Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k === at); }); }
+    car.addEventListener('click', function () { touched = true; go(at + 1); });
+    go(0);
+    if (reduce || !IO) return;
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.5 }).observe(car);
+    setInterval(function () { if (vis && !touched && !document.hidden) go(at + 1); }, 1800);
+  });
+
   /* Instagram post phones: play while on screen */
   var phones = document.getElementById('phones');
   if (phones && 'IntersectionObserver' in window) {

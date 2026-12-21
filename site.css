@@ -688,3 +688,14 @@ h2 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1; }
 .reel-sound { position: absolute; right: 14px; top: 14px; font: 13px/1 var(--f-display); color: var(--ink); background: var(--accent); border: 0; padding: 9px 12px; cursor: pointer; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
 .reel-sound[aria-pressed="true"] { background: #fff; }
 @media (max-width: 760px) { .reel-len { margin-left: 0; font-size: 17px; } .reel-frame { box-shadow: 4px 4px 0 rgba(0,0,0,.45); } }
+
+/* Carousel post: photos slide by themselves, a tap goes to the next one */
+.reels.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rcard.car { cursor: pointer; }
+.rcard.car .rcover { aspect-ratio: 3 / 4; }
+.cstrip { display: flex; height: 100%; transition: transform .45s cubic-bezier(.6,0,.2,1); }
+.cstrip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; }
+.cdots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 5px; }
+.cdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.cdots i.on { background: #fff; }
+@media (max-width: 760px) { .reels.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
