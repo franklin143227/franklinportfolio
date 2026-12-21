@@ -5,6 +5,19 @@
   function loadVideo(v) {
     if (!v.getAttribute('src') && v.dataset.lazy) v.src = v.dataset.lazy;
   }
+  var IO = 'IntersectionObserver' in window;
+  var hover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  /* Demo mode: while nobody touches a part, it shows itself off. A touch or click hands control back. */
+  function demo(el, step, ms) {
+    if (reduce || !IO) return;
+    var vis = false, paused = false, done = false;
+    var t = setInterval(function () { if (vis && !paused && !done && !document.hidden) step(); }, ms);
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.5 }).observe(el);
+    function stop() { done = true; clearInterval(t); }
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { el.addEventListener(ev, stop, { passive: true }); });
+    el.addEventListener('mouseenter', function () { paused = true; });
+    el.addEventListener('mouseleave', function () { paused = false; });
+  }
   function playVideo(v) {
     loadVideo(v);
     if (reduce) { v.controls = true; return; }
@@ -16,7 +29,9 @@
     var btns = box.querySelectorAll('.gfx-opts button');
     var views = box.querySelectorAll('.gfx-view > [data-p]');
     var notes = box.querySelectorAll('.gfx-note[data-p]');
+    var cur = 0;
     function pick(i) {
+      cur = i;
       each('.gfx-opts button', function (b) { b.setAttribute('aria-pressed', +b.dataset.p === i); }, box);
       Array.prototype.forEach.call(views, function (v) {
         var on = +v.dataset.p === i; v.classList.toggle('on', on);
@@ -34,6 +49,10 @@
     });
     var start = box.querySelector('.gfx-opts button[aria-pressed="true"]');
     pick(start ? +start.dataset.p : 0);
+    demo(box, function () {
+      var k = 0; Array.prototype.forEach.call(btns, function (b, n) { if (+b.dataset.p === cur) k = n; });
+      pick(+btns[(k + 1) % btns.length].dataset.p);
+    }, 2600);
   });
 
   /* Before and after slider */
@@ -41,20 +60,32 @@
     var r = ba.querySelector('input');
     function set() { ba.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', set); set();
+    if (reduce || !IO) return;
+    var vis = false, done = false, running = false;
+    function stop() { done = true; }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { ba.addEventListener(ev, stop, { passive: true }); });
+    function sweep() {
+      if (running) return; running = true; var t0 = performance.now();
+      (function f(now) {
+        if (done || !vis) { running = false; return; }
+        r.value = (50 + 38 * Math.sin((now - t0) / 5200 * 2 * Math.PI)).toFixed(1); set();
+        requestAnimationFrame(f);
+      })(t0);
+    }
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) sweep(); }, { threshold: 0.5 }).observe(ba);
   });
 
-  /* VFX skill cards: play on hover, or when on screen for touch screens */
-  var hover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  /* VFX skill cards: play by themselves while on screen, and on hover */
   each('.skill', function (card) {
     var vs = card.querySelectorAll('video'); if (!vs.length) return;
+    var vis = false;
     function on() { if (card.classList.contains('flipped')) return; Array.prototype.forEach.call(vs, playVideo); card.classList.add('playing'); }
     function off() { Array.prototype.forEach.call(vs, function (v) { v.pause(); }); card.classList.remove('playing'); }
     if (hover) {
-      card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off);
-      card.addEventListener('focusin', on); card.addEventListener('focusout', off);
-    } else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) on(); else off(); }); }, { threshold: 0.6 }).observe(card);
+      card.addEventListener('mouseenter', on); card.addEventListener('focusin', on);
+      card.addEventListener('mouseleave', function () { if (!vis) off(); });
     }
+    if (IO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) on(); else off(); }, { threshold: 0.6 }).observe(card);
   });
 
   /* Skill cards: SHOW NODES flips the picture to the node graph */
@@ -81,6 +112,18 @@
         each('.item', function (it) { it.hidden = f !== 'ALL' && it.dataset.t !== f; }, inv);
       });
     }, bar);
+  });
+
+  /* Reels: play muted while on screen; SOUND ON starts it over with sound */
+  each('.reel-frame', function (fr) {
+    var v = fr.querySelector('video'), b = fr.querySelector('.reel-sound'); if (!v) return;
+    function sync() { if (b) { b.setAttribute('aria-pressed', !v.muted); b.textContent = v.muted ? '\u266A SOUND ON' : '\u266A SOUND OFF'; } }
+    if (b) b.addEventListener('click', function () {
+      loadVideo(v); var turnOn = v.muted; v.muted = !turnOn; if (turnOn) v.currentTime = 0;
+      var p = v.play(); if (p && p.catch) p.catch(function () {}); sync();
+    });
+    v.addEventListener('volumechange', sync);
+    if (IO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) playVideo(v); else v.pause(); }, { threshold: 0.35 }).observe(v);
   });
 
   /* Instagram post phones: play while on screen */

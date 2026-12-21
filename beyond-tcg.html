@@ -339,15 +339,6 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
   </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="artH">
-  <div class="sechead"><h2 class="px" id="artH">CARD ART</h2><span class="vt">LIT AND RENDERED IN BLENDER</span></div>
-  <p class="intro">I light, render and composite the card art for every character from the 3D models. I also made the poster in Photoshop. See more on the <a href="lighting.html">Lighting page</a>.</p>
-  <div class="art">
-    <figure><img class="zoom" src="img/tcg_alien_poster.jpg" alt="Alien card art: a dark alien glowing purple and pink in front of a red planet" width="1200" height="1200" loading="lazy"><figcaption><span class="n px">ALIEN</span><span class="d vt">NEON GLOW, OUTLINES, A RED PLANET</span></figcaption></figure>
-    <figure><img class="zoom" src="img/tcg_mech_poster.jpg" alt="Mech card art: a teal mech flying past the Earth in space" width="1200" height="1200" loading="lazy"><figcaption><span class="n px">MECH</span><span class="d vt">COOL SPACE LIGHT AGAINST THE EARTH</span></figcaption></figure>
-  </div>
-</section>
-
 <section class="wrap sec" aria-labelledby="shotH">
   <div class="sechead"><h2 class="px" id="shotH">ALIEN VS MECH, STEP BY STEP</h2><span class="vt">BLOCKOUT TO FINAL FRAME</span></div>
   <div class="shots">
@@ -435,6 +426,22 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
     document.getElementById('vFac').textContent = names[c.f];
   }
   pick(23);
+  /* demo mode: flip through the roster until someone touches it */
+  (function () {
+    var sel = document.getElementById('select');
+    if (reduce || !sel || !('IntersectionObserver' in window)) return;
+    var vis = false, paused = false, done = false, at = 23;
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.35 }).observe(sel);
+    var t = setInterval(function () {
+      if (!vis || paused || done || document.hidden) return;
+      for (var k = 1; k <= 45; k++) { var n = (at + k) % 45; if (!btns[n].hidden) { at = n; break; } }
+      pick(at);
+    }, 2200);
+    function stop() { done = true; clearInterval(t); }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { sel.addEventListener(ev, stop, { passive: true }); });
+    grid.addEventListener('mouseenter', function () { paused = true; });
+    grid.addEventListener('mouseleave', function () { paused = false; });
+  })();
 
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {

@@ -218,6 +218,18 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
 .me h1{font-size:76px;line-height:.92}.sechead h2{font-size:48px}.about h2{font-size:72px}.banner{font-size:30px;padding-block:6px}
 .meta .n.px{font-size:24px}
 @media (max-width:760px){.arrow.next{right:8px;left:auto;top:calc(64px + 36vw)}.me h1{font-size:54px}.sechead h2{font-size:34px}.about h2{font-size:52px}}
+/* demo reel */
+.reel-frame{position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.45)}
+.reel-frame video{display:block;width:100%;height:100%}
+.reel-sound{position:absolute;right:14px;top:14px;font:13px/1 Silkscreen,monospace;color:#0a1030;background:var(--yellow);border:0;padding:9px 12px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.reel-sound[aria-pressed="true"]{background:#fff}
+.me .btn{margin-top:22px}
+/* demo mode: a bar fills under the current character before it switches */
+.tile .tbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--yellow);z-index:3;pointer-events:none}
+.hero.attract .tile.on .tbar{animation:tfill 7s linear forwards}
+@keyframes tfill{to{width:100%}}
+.more4 .slot.demo .case{transform:translateY(-12px) rotate(-1.5deg)}
+@media (max-width:760px){.reel-frame{box-shadow:4px 4px 0 rgba(0,0,0,.45)}.me .btn{margin-bottom:22px}}
 </style>
 </head>
 <body>
@@ -258,6 +270,7 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
     <h1 class="px">FRANK LIN</h1>
     <p class="role vt">3D ARTIST AND CONTENT CREATOR</p>
     <p>I make characters and bring them to life. I also rig, animate, light and make content for social media.</p>
+    <a class="btn" href="#reel">▶ WATCH DEMO REEL</a>
   </div>
 
   <div class="pick">
@@ -272,7 +285,14 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
   </div>
 </section>
 
-<section id="work" style="border-top:4px solid var(--yellow)">
+<section id="reel" style="border-top:4px solid var(--yellow)">
+  <div class="wrap" style="padding-top:110px;display:flex;flex-direction:column;gap:36px">
+    <h2 class="banner px" style="align-self:flex-start;margin:0">DEMO REEL <small>44 SEC</small></h2>
+    <div class="reel-frame"><video id="reelV" data-src="reel_demo.mp4" poster="reel_demo.jpg" muted loop playsinline preload="none" controls aria-label="Frank Lin demo reel"></video><button class="reel-sound" type="button" aria-pressed="false">♪ SOUND ON</button></div>
+  </div>
+</section>
+
+<section id="work">
   <div class="wrap" style="padding-top:130px;padding-bottom:120px;display:flex;flex-direction:column;gap:40px">
     <h2 class="banner px" style="align-self:flex-start;margin:0">SELECT A PROJECT <small>1P</small></h2>
     <div class="main4" id="shelf">
@@ -467,10 +487,77 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
     s.addEventListener('focus', function () { play(s); });
     s.addEventListener('blur', function () { stop(s); });
   });
-  if ('IntersectionObserver' in window) {
+  var IO = 'IntersectionObserver' in window;
+  if (IO) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { var s = document.querySelector('#shelf .slot.sel'); if (!s) return; if (e.isIntersecting) play(s); else stop(s); });
     }, { threshold: 0.3 }).observe(document.getElementById('shelf'));
+  }
+
+  /* Demo reel: plays muted while on screen; SOUND ON starts it over with sound */
+  var rv = document.getElementById('reelV'), rb = document.querySelector('#reel .reel-sound');
+  function rload() { if (!rv.getAttribute('src')) rv.src = rv.dataset.src; }
+  function rsync() { rb.setAttribute('aria-pressed', !rv.muted); rb.textContent = rv.muted ? '\u266A SOUND ON' : '\u266A SOUND OFF'; }
+  rb.addEventListener('click', function () { rload(); var on = rv.muted; rv.muted = !on; if (on) rv.currentTime = 0; var p = rv.play(); if (p && p.catch) p.catch(function () {}); rsync(); });
+  rv.addEventListener('volumechange', rsync);
+  if (IO) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { rload(); if (reduce) { rv.controls = true; return; } var p = rv.play(); if (p && p.catch) p.catch(function () {}); } else rv.pause();
+  }, { threshold: 0.35 }).observe(rv);
+
+  /* Demo mode, like an arcade cabinet: while nobody touches it, the page shows itself off */
+  if (reduce || !IO) return;
+  // hero: switch character every 7 s and sway the camera a little
+  var hero = document.querySelector('.hero'), heroVis = true, auto = true;
+  all('.tile').forEach(function (t) { var b = document.createElement('i'); b.className = 'tbar'; t.appendChild(b); });
+  var baseShow = show;
+  show = function (i) {
+    baseShow(i);
+    var bar = document.querySelector('.tile.on .tbar'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    if (auto) document.getElementById('hint').textContent = 'AUTO PLAY · TAP OR DRAG TO TAKE CONTROL';
+  };
+  hero.classList.add('attract'); show(cur);
+  new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(hero);
+  var heroT = setInterval(function () { if (auto && heroVis && !document.hidden) show(cur + 1); }, 7000);
+  function stopHero() {
+    if (!auto) return; auto = false; clearInterval(heroT); hero.classList.remove('attract');
+    var mv = document.querySelector('.stage model-viewer.on');
+    document.getElementById('hint').textContent = mv ? 'DRAG TO LOOK AROUND · ← → TO SWITCH' : '← → TO SWITCH CHARACTERS';
+  }
+  hero.addEventListener('pointerdown', stopHero);
+  hero.addEventListener('touchstart', stopHero, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') stopHero(); });
+  (function sway(now) {
+    if (!auto) return;
+    var mv = document.querySelector('.stage model-viewer.on');
+    if (mv && heroVis) {
+      if (!mv.dataset.base) mv.dataset.base = mv.getAttribute('camera-orbit');
+      var p = mv.dataset.base.split(/\s+/);
+      mv.cameraOrbit = (parseFloat(p[0]) + 20 * Math.sin(now / 2600)).toFixed(1) + 'deg ' + p[1] + ' ' + p[2];
+    }
+    requestAnimationFrame(sway);
+  })(performance.now());
+
+  // main shelf: select the next game case every 3.8 s, pause while the mouse is on it
+  var shelfEl = document.getElementById('shelf'), shelfVis = false, shelfHover = false;
+  new IntersectionObserver(function (es) { shelfVis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(shelfEl);
+  shelfEl.addEventListener('mouseenter', function () { shelfHover = true; });
+  shelfEl.addEventListener('mouseleave', function () { shelfHover = false; });
+  setInterval(function () {
+    if (!shelfVis || shelfHover || document.hidden) return;
+    var i = shelf.indexOf(document.querySelector('#shelf .slot.sel')); select(shelf[(i + 1) % shelf.length]);
+  }, 3800);
+
+  // more 3D and VFX: play the small cases one after another
+  var more = all('.more4 .slot'), moreEl = document.querySelector('.more4'), mi = -1, moreVis = false, moreHover = false;
+  function moreStop() { if (mi >= 0) { stop(more[mi]); more[mi].classList.remove('demo'); } }
+  if (moreEl && more.length) {
+    new IntersectionObserver(function (es) { moreVis = es[0].isIntersecting; if (!moreVis) moreStop(); }, { threshold: 0.4 }).observe(moreEl);
+    moreEl.addEventListener('mouseenter', function () { moreHover = true; moreStop(); });
+    moreEl.addEventListener('mouseleave', function () { moreHover = false; });
+    setInterval(function () {
+      if (!moreVis || moreHover || document.hidden) return;
+      moreStop(); mi = (mi + 1) % more.length; more[mi].classList.add('demo'); play(more[mi]);
+    }, 3000);
   }
 })();
 </script>
