@@ -90,7 +90,7 @@ img,video{display:block;max-width:100%;height:auto}
 .sechead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--line);padding-bottom:18px}
 .sechead h2{margin:0;font-size:36px;line-height:1;color:#fff}
 .sechead a{font-size:26px;text-decoration:none}
-.more4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.more4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .more4 .case{aspect-ratio:302/260}
 .more4 .spine{width:28px}.more4 .spine span{font-size:13px}
 .meta{display:flex;flex-direction:column;gap:6px}
@@ -137,6 +137,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
 .slot.sel.glare .case:after{animation:none}
 @media (max-width:1100px){
   .main4,.more4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more4 .slot:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;align-items:center}
+  .more4 .slot:last-child .ledge{grid-row:2;grid-column:1/-1}
   .films{grid-template-columns:1fr 1fr}
   .me{width:340px}.pick{width:300px}
 }
@@ -159,6 +161,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:24px;pa
   .pick{align-items:flex-start;text-align:left}
   .me h1{font-size:40px}
   .main4,.more4{gap:20px}
+  .more4 .slot:last-child{gap:14px 20px}
   .films{grid-template-columns:1fr}
   .infobar{flex-wrap:wrap;gap:10px}.infobar .t{min-width:0}
   .sechead h2{font-size:26px}
@@ -337,9 +340,9 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
         <div class="case"><div class="spine"><b>TB</b><span>TORCHBEARER</span></div><div class="cover"><img src="img/cover_tb.jpg" alt="The TorchBearer pigeon" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/tb_pigeon_fly.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <div class="meta"><span class="k vt">CAVERN VR GAME · UNITY · TEAM</span><span class="n px">TORCHBEARER</span><p>The pigeon (model, rig, animation), props, Shader Graph shaders and particle effects.</p></div>
       </a>
-      <a class="slot" href="3d.html">
-        <div class="case"><div class="spine"><b>OM</b><span>OMNI</span></div><div class="cover"><img src="img/cover_om.jpg" alt="A MetaHuman face from Omni" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/omni_face.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
-        <div class="meta"><span class="k vt">UNREAL SHORT · TEAM</span><span class="n px">OMNI</span><p>MetaHuman characters, motion capture and animation for a 6-minute short.</p></div>
+      <a class="slot" href="vacuum.html">
+        <div class="case"><div class="spine"><b>VC</b><span>VACUUM</span></div><div class="cover"><img src="cover_vacuum.jpg" alt="Small blue 3D printed vacuum on a wooden table" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vacuum_turntable.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
+        <div class="meta"><span class="k vt">3D PRINT · MAYA, ZBRUSH</span><span class="n px">3D PRINTED VACUUM</span><p>A real vacuum, scanned, rebuilt as a clean model and 3D printed.</p></div>
       </a>
       <a class="slot" href="vfx.html">
         <div class="case"><div class="spine"><b>FM</b><span>FIRE MAGIC</span></div><div class="cover"><img src="img/cover_fx.jpg" alt="A fire spell effect" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/fx_spell.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
@@ -348,6 +351,10 @@ body.leaving .wipe span { opacity: 1; transition: opacity .1s .14s; animation: c
       <a class="slot" href="vfx.html">
         <div class="case"><div class="spine"><b>NB</b><span>NEBULA</span></div><div class="cover"><img src="img/cover_nb.jpg" alt="A volumetric nebula" width="540" height="512" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/nebula.mp4"></video></div></div><i class="ledge" aria-hidden="true"></i>
         <div class="meta"><span class="k vt">SPACE VISUAL · SOLO</span><span class="n px">NEBULA</span><p>A procedural volumetric nebula and a slow camera move through it.</p></div>
+      </a>
+      <a class="slot" href="3d.html#c-objects">
+        <div class="case"><div class="spine"><b>FH</b><span>FIRE HYDRANT</span></div><div class="cover"><img src="cover_hydrant.jpg" alt="Red fire hydrant on a concrete floor" width="540" height="512" loading="lazy"></div></div><i class="ledge" aria-hidden="true"></i>
+        <div class="meta"><span class="k vt">GAME-READY PROP · MAYA · SOLO</span><span class="n px">FIRE HYDRANT</span><p>Modeling, UVs and painted wear in Substance 3D Painter.</p></div>
       </a>
     </div>
   </div>
