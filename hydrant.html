@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fire Hydrant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Sora:wght@400;600&family=Handjet:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.vc { display: grid; gap: 24px; max-width: 980px; margin-top: 32px; } .vc:first-of-type { margin-top: 0; } .vc figure { margin: 0; display: grid; gap: 12px; align-content: start; } .vc figcaption { display: grid; gap: 4px; } .vc figcaption p { color: var(--muted); font-size: 16px; line-height: 1.55; } .vc.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vc.print { grid-template-columns: 4fr 3fr; } @media (max-width: 760px) { .vc.three, .vc.print { grid-template-columns: 1fr; } }
+.vc.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 760px) { .vc.two { grid-template-columns: 1fr; } }
+.hy3d { max-width: 980px; height: min(640px, 72vh); min-height: 420px; border: 2px solid var(--line); background: radial-gradient(circle at 50% 45%, #1b3476 0%, #0a1230 62%, #060a1c 100%); }
+.hy3d model-viewer { width: 100%; height: 100%; background: transparent; --poster-color: transparent; --progress-bar-color: var(--accent); cursor: grab; }
+.hy3d model-viewer:active { cursor: grabbing; }
+.hyar { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); min-height: 48px; padding: 8px 18px; font-family: var(--f-display); font-size: 16px; white-space: nowrap; background: var(--accent); color: var(--ink); border: 0; cursor: pointer; }
+.hyhint { margin-top: 14px; font-family: var(--f-label); font-size: 20px; color: var(--accent-hi); }
+.hycap { margin-top: 14px; max-width: 70ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">FRANK LIN</a>
+    <nav aria-label="Main">
+      <a href="3d.html" aria-current="page">3D</a>
+      <a href="lighting.html">LIGHTING</a>
+      <a href="vfx.html">VFX</a>
+      <a href="film.html">CONTENT</a>
+      <a href="index.html#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap page-head">
+    <div class="crumb"><a href="3d.html#c-objects">← 3D AND ANIMATION</a></div>
+    <span class="label">Game-ready prop · 2024, AR in 2026 · solo project</span>
+    <h1>Fire Hydrant</h1>
+    <p class="lede">A red fire hydrant with worn paint, rust and metal chains. Drag it to look around, or place it on your own floor with your phone.</p>
+  </section>
+  <section class="wrap area" style="padding-top:44px">
+    <div class="hy3d">
+      <model-viewer id="hy" src="hydrant.glb" ios-src="fire_hydrant.usdz" ar ar-modes="webxr quick-look" ar-scale="fixed" alt="Fire hydrant, a 3D model you can drag to look around" poster="hydrant_poster.webp" camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" camera-orbit="20deg 80deg 105%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 98deg auto" environment-image="studio.hdr" tone-mapping="neutral" exposure="1.1" shadow-intensity="1" shadow-softness=".8">
+        <button slot="ar-button" class="hyar" type="button">▶ PLACE IT IN YOUR ROOM</button>
+      </model-viewer>
+    </div>
+    <p class="hyhint" id="hyh">DRAG TO TURN IT. OPEN THIS PAGE ON A PHONE TO SEE IT IN AR.</p>
+
+    <h2 style="margin-top:72px;margin-bottom:22px">In the real world</h2>
+    <div class="media" style="aspect-ratio:16/9;max-width:980px"><video data-src="hydrant_ar.mp4" poster="hydrant_ar.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone recording of the 3D fire hydrant standing on a real sidewalk in AR"></video></div>
+    <p class="hycap">I exported the model as a USD file, sent it to my phone and placed it on a real sidewalk in AR.</p>
+
+    <div class="proj-cols">
+      <div class="proj-text">
+        <h2>The project</h2>
+        <p>I modeled the hydrant in Maya, laid out the UVs and made PBR textures in Substance 3D Painter, with red paint worn down to rust and bare metal. Then I put the model and its textures into one USD file, so it opens in AR on a phone at real size.</p>
+        <h2>What I did</h2>
+        <ul class="role-list">
+          <li>Modeled every part, including the chains and hooks</li>
+          <li>Laid out the UVs</li>
+          <li>Made PBR textures for the worn paint and rust</li>
+          <li>Exported it as USD and checked it from many angles in AR, outdoors</li>
+        </ul>
+      </div>
+      <dl class="spec-list">
+        <dt>Project</dt><dd>Solo project</dd>
+        <dt>Date</dt><dd>Model Oct 2024, AR Dec 2026</dd>
+        <dt>Type</dt><dd>Game-ready 3D prop</dd>
+        <dt>Software</dt><dd>Maya, Substance 3D Painter</dd>
+        <dt>Export</dt><dd>USD for phone AR</dd>
+        <dt>My role</dt><dd>3D Artist</dd>
+      </dl>
+    </div>
+
+    <h2 style="margin-top:72px;margin-bottom:22px">How it was made</h2>
+    <div class="vc">
+      <figure><div class="media" style="aspect-ratio:1380/720"><img src="hydrant_model_new.jpg" width="1380" height="720" alt="Hydrant model in three views: wireframe, gray shaded and checker pattern" loading="lazy"></div><figcaption><h3>1. Model</h3><p>Wireframe, gray model and a checker pattern to test the UVs.</p></figcaption></figure>
+    </div>
+    <div class="vc two">
+      <figure><div class="media" style="aspect-ratio:1"><img src="hydrant_uv_new.jpg" width="1200" height="1200" alt="UV layout wireframe of the hydrant parts" loading="lazy"></div><figcaption><h3>2. UVs</h3><p>Every part laid flat in one square.</p></figcaption></figure>
+      <figure><div class="media" style="aspect-ratio:1;background:#242424"><img src="hydrant_texture_new.jpg" width="676" height="1100" alt="Hydrant textured in Substance 3D Painter with worn metal edges" loading="lazy" style="object-fit:contain"></div><figcaption><h3>3. Texture</h3><p>Red paint and worn metal in Substance 3D Painter.</p></figcaption></figure>
+    </div>
+    <div class="vc">
+      <figure><div class="media" style="aspect-ratio:1400/904"><img src="hydrant_render_new.jpg" width="1400" height="904" alt="Red fire hydrant rendered on a concrete floor in a bus garage" loading="lazy"></div><figcaption><h3>4. Final render</h3></figcaption></figure>
+    </div>
+  </section>
+  <section class="wrap area">
+    <p class="next">MORE WORK: <a href="3d.html">3D &amp; Animation</a>, <a href="vfx.html">VFX</a>, <a href="lighting.html">Lighting</a>, <a href="film.html">Film &amp; Content</a></p>
+  </section>
+</main>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <span class="cont">CONTINUE?</span>
+    <div class="flinks">
+      <a href="mailto:franklinlin2479@gmail.com">EMAIL</a>
+      <a href="https://www.linkedin.com/in/chuhsianglin">LINKEDIN</a>
+      <a href="https://www.artstation.com/linfrank3">ARTSTATION</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(v) {
+    if (v.dataset.loaded) return; v.dataset.loaded = '1';
+    var url = v.getAttribute('data-src');
+    function direct() { v.src = url; if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } }
+    if (!window.fetch || location.protocol === 'file:') { direct(); return; }
+    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      v.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+      if (reduce) { v.controls = true; return; }
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+    }).catch(direct);
+  }
+  var vids = document.querySelectorAll('video[data-src]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { start(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px' });
+    vids.forEach(function (v) { io.observe(v); });
+  } else { vids.forEach(start); }
+})();
+</script>
+<script id="lb-js">
+(function () {
+  var box = document.createElement('div');
+  box.className = 'lb'; box.hidden = true;
+  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">×</button><div class="lb-scroll"><img alt=""></div><p class="lb-tip">Swipe to see more · tap outside to close</p>';
+  document.body.appendChild(box);
+  var big = box.querySelector('img'), scroll = box.querySelector('.lb-scroll'), tip = box.querySelector('.lb-tip');
+  function close() { box.hidden = true; document.documentElement.style.overflow = ''; }
+  box.addEventListener('click', function (e) { if (e.target === box || e.target === scroll || e.target.classList.contains('lb-x')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.querySelectorAll('main img').forEach(function (im) {
+    if (im.closest('a') || im.closest('.compare-frame')) return;
+    im.classList.add('zoomable');
+    im.addEventListener('click', function () {
+      big.src = im.currentSrc || im.src; big.alt = im.alt;
+      var wide = im.naturalWidth / Math.max(1, im.naturalHeight) > 1.7 && window.innerWidth < 760;
+      box.classList.toggle('wide', wide); tip.hidden = !wide;
+      box.hidden = false; document.documentElement.style.overflow = 'hidden'; scroll.scrollLeft = 0;
+    });
+  });
+})();
+</script>
+<div class="wipe" aria-hidden="true"><span>NOW LOADING</span></div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(function(){location.href=a.href},240)});
+addEventListener('pageshow',function(){document.body.classList.remove('leaving')});
+</script>
+<script>self.ModelViewerElement = self.ModelViewerElement || {}; self.ModelViewerElement.meshoptDecoderLocation = 'meshopt_decoder.js';
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('hy').removeAttribute('auto-rotate');
+document.getElementById('hy').addEventListener('load', function () { if (this.canActivateAR) document.getElementById('hyh').textContent = 'DRAG TO TURN IT, OR TAP THE BUTTON TO PLACE IT IN YOUR ROOM.'; });</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</body>
+</html>
